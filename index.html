@@ -125,6 +125,8 @@ dialog::backdrop{background:#0007}
 <img class="monster" src="reflection.png" alt="В стекле старого монитора проступает чужое лицо">
 <h2>Жизнь конечна.<br>Какой смысл что-то делать?</h2>
 <p>Я отошёл от экрана.<br>Отражение осталось.</p>
+<audio id="loopTrack" preload="none" loop src="loop.mp3"></audio>
+<button id="soundSwitch" type="button" aria-pressed="false">Включить звук</button>
 <div id="exitLoop"></div></article>
 <article id="entry"><h3>Дневничок веб-мастера.txt</h3><div class="note"><strong>03:17 &nbsp; // &nbsp; Первый пост</strong>
 <p>Дорогой дневник, я их слышу.</p>
@@ -180,10 +182,28 @@ for(let i=0;i<48;i++){
  Object.entries({cx:0,cy:0,rx:141,ry:58,transform:'rotate('+(i*3.75)+') translate('+24*Math.sin(i/8)+' 0)'}).forEach(([k,v])=>ring.setAttribute(k,v))
  el('orbit').append(ring)
 }
+const track=el('loopTrack'),sound=el('soundSwitch')
+let quiet=false
+track.volume=.35
+function soundState(){
+ sound.textContent=track.paused?'Включить звук':'Выключить звук'
+ sound.setAttribute('aria-pressed',String(!track.paused))
+}
+function startTrack(){track.play().catch(soundState)}
+function stopTrack(){track.pause();if(track.readyState)track.currentTime=0}
+track.onplaying=track.onpause=soundState
+sound.onclick=()=>{
+ quiet=!track.paused
+ if(quiet)track.pause()
+ else startTrack()
+}
+addEventListener('pagehide',stopTrack)
 function render(n){
  level=n
  const {theme,label}=levels[n]
  const advanced=n>=3
+ if(theme!=='fear')stopTrack()
+ else if(!quiet)startTrack()
  clearInterval(timer)
  document.documentElement.className=theme
  el('retro').hidden=advanced

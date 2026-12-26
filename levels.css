@@ -89,3 +89,4 @@ html:is(.emo,.wolf,.card,.rich,.crash,.fear,.clean),#stage,#stage *{cursor:auto!
 #fear nav a{cursor:pointer!important}
 #fear #echo{color:#eb926f}
 @media(max-width:800px){#fear aside{font-size:16px}#fear h3{font-size:12px}.wire{font-size:13px}}
+#fear #soundSwitch{width:auto;margin:8px auto;padding:5px 14px;font:15px Georgia,lora,serif;cursor:pointer!important}
