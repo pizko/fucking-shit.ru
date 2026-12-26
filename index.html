@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>★ FUCKING-SHIT.RU ★ Домашняя страничка веб-студии</title>
+<link rel="icon" href="pc.svg">
+<style>
+@font-face{font-family:P;src:url(pangolin.ttf)}
+*{box-sizing:border-box}
+body{max-width:990px;margin:auto;padding:16px;color:white;background:#090326 url(stars.png);font:19px/1.35 "Comic Sans MS",P,cursive;text-align:center}
+header{display:flex;align-items:center;justify-content:space-around}
+header img{width:9%;image-rendering:pixelated}
+h1{margin:0;font:italic 1000 min(8vw,81px)/1.3 "Times New Roman",serif;letter-spacing:-.055em;background:linear-gradient(#ff9800 15%,#ffff98 34%,white 43%,#ffd500 46%,#ff7b00 57%,#ffff29 74%,white 81%);color:transparent;background-clip:text;filter:drop-shadow(2px 3px #ab2100) drop-shadow(2px 3px #57008a) drop-shadow(0 0 6px #f0f)}
+.sub{color:#ff84eb;letter-spacing:2px;font-weight:bold}
+marquee{display:block;color:#ff0;background:#030303;border:4px ridge silver;margin:15px 0;font:bold 17px/32px monospace}
+main{display:grid;grid-template-columns:176px 1fr 176px;gap:12px}
+section{min-width:0}
+article,dialog{background:#c2c2c2;border:4px outset #ddd;color:black;padding:3px;margin-bottom:14px}
+h3{margin:0 0 5px;text-align:left;background:linear-gradient(90deg,navy,#2565bd);color:white;font:bold 14px/25px Arial;padding-left:5px}
+h3:after{content:'×';float:right;background:silver;color:black;border:2px outset white;line-height:14px;padding:0 2px;margin:3px}
+button,nav a{display:block;width:100%;font:inherit;font-weight:bold;background:silver;border:3px outset #eee;color:navy;cursor:pointer;padding:5px}
+button:active,nav a:active{border-style:inset}
+button:hover,nav a:hover{color:#d00070;background:#fff}
+.hero{background:#170048 url(stars.png);color:white;border:3px inset white;padding:16px 6px}
+.welcome{color:#0ff;font-size:21px}
+.pc{width:41%;max-width:205px;animation:b 1s steps(2) infinite alternate}
+@keyframes b{to{transform:translateY(-6px)}}
+h2{font-size:clamp(31px,4vw,47px);line-height:1.04;color:#bdff00;text-shadow:3px 3px #8500cd;margin:0 0 12px}
+em{font-style:normal;color:#ff6dde}
+p{margin:10px}
+.cta{width:auto;margin:15px auto 4px;background:#ffed00;border-color:#fff795;padding:7px 19px;color:#260057}
+.note{text-align:left;background:#fffbd5;border:3px inset white;padding:8px}
+strong{color:#ab0053}
+aside article{font-size:17px}
+.panel{background:#000;color:#0f0;border:3px inset white;padding:9px 2px;font:bold 15px/1.6 monospace}
+.flash{animation:f .8s steps(1) infinite}
+@keyframes f{50%{color:#ff26c8}}
+hr{border:0;height:5px;background:linear-gradient(90deg,red,orange,yellow,lime,cyan,blue,magenta,red)}
+.badge{display:inline-block;font:bold 12px/27px Arial;width:92px;border:2px outset silver;margin:3px;background:linear-gradient(120deg,navy,teal);color:white}
+.badge:nth-child(even){background:linear-gradient(120deg,#ad006b,#420064);color:yellow}
+textarea{width:100%;font:16px Arial;min-height:84px}
+dialog{margin:auto;width:min(410px,94%);text-align:center}
+dialog::backdrop{background:#0007}
+#posts{white-space:pre-wrap;overflow-wrap:any;text-align:left}
+.stop *{animation:none!important}
+.spark{position:fixed;pointer-events:none;color:#fff;text-shadow:0 0 5px magenta;animation:s .55s forwards}
+@keyframes s{to{transform:translateY(25px) rotate(90deg);opacity:0}}
+@media(max-width:800px){main{grid-template-columns:1fr 1fr;gap:8px}section{grid-column:1/-1;grid-row:1}body{padding:7px}.sub{letter-spacing:0;font-size:15px}aside{min-width:0}aside article{font-size:15px}.panel{font-size:13px}}
+</style>
+<body id="top">
+<header><img src="earth.gif" alt=""><h1>FUCKING-SHIT.RU</h1><img src="earth.gif" alt=""></header>
+<div class="sub">✧･ﾟ: *✧ Личная страничка веб-студии ✧* :･ﾟ✧</div>
+<marquee scrollamount="4">★ Добро пожаловать в мой уголок Интернета!!! ★ Мама, не поднимай трубку, я выкладываю сайт!!! ★ Принимаем заказы на разработку ★ Добавь в избранное [Ctrl+D] ★</marquee>
+<main>
+<aside>
+<article><h3>Навигация</h3><nav><a href="#top">⌂ Главная</a><a href="#diary">✎ Дневничок</a><button onclick="services.showModal()">Что умеем?</button><button onclick="book.showModal()">Гостевая</button><button onclick="brief.showModal()">Заказать сайт</button></nav></article>
+<article><h3>Веб-мастер</h3><div class="panel"><div style="font-size:39px;color:#ff8ce2">Ф_Ф</div>~* admin *~<br><span class="flash">●</span> ONLINE</div>Настроение:<br>хочу на море<br>Слушаю: модем</article>
+<article><h3>Настройки</h3><button id="pause">Унять блеск</button></article>
+</aside>
+<section>
+<article><h3>▣ &nbsp; index.htm — Моя домашняя страничка</h3>
+<div class="hero"><div class="welcome">~*~ Превед, путник!!! ~*~</div>
+<img class="pc" src="pc.svg" alt="Улыбающийся компьютер">
+<h2>Мы делаем<br>современные сайты</h2>
+<em>Да, блядь. Серьёзно.</em>
+<p>Этот мы сделали для себя.<br>Ваш будет нормально выглядеть.</p>
+<button class="cta" onclick="brief.showModal()">➤ Хочу нормальный сайт!</button></div></article>
+<article id="diary"><h3>✎ &nbsp; Дневничок веб-мастера.txt</h3><div class="note"><strong>26.12.26 &nbsp; // &nbsp; Первый пост!!!</strong>
+<p>Дорогой дневник! Сегодня купил домен. Долго думал, как назвать студию. Потом в третий раз открыл макет от заказчика и как-то само получилось.</p>
+<p>Нарисовал компик. Он улыбается, потому что ещё не видел правки.</p>
+<button onclick="book.showModal()">Оставить камент &gt;&gt;</button></div></article>
+</section>
+<aside>
+<article><h3>Объявление!</h3><div class="panel" style="color:yellow"><span class="flash" style="font-size:23px">★ NEW ★</span><br>ЕСТЬ МЕСТО<br>ДЛЯ ВАШЕГО<br>САЙТА</div><button onclick="services.showModal()">Подробности</button></article>
+<article><h3>Опрос месяца</h3>Вам нравится наш дизайн?<button onclick="vote(this)">Да!!!</button><button onclick="vote(this)">Я в восторге</button><button onclick="vote(this)">Позвать врача</button><div id="result" aria-live="polite"></div></article>
+<article><h3>Счётчик</h3>Ваших визитов:<div class="panel" id="counter" style="letter-spacing:4px"></div>Спасибо, что зашли!</article>
+<div class="badge">HTML 4 EVER</div><div class="badge">♥ Comic Sans</div><div class="badge">56K MODEM</div>
+</aside></main>
+<hr>© 2026 Fucking-Shit.ru · Лучше всего смотреть на пузатом мониторе
+<dialog id="services"><h3>Услуги.exe</h3><div class="note"><strong>Дизайн и разработка</strong><p>Делаем лендинги, корпоративные сайты и интернет-магазины. Продумываем структуру, рисуем макет, пишем код и запускаем.</p>На телефоне всё работает. Блёстки — только с вашего согласия.</div><button onclick="services.close();brief.showModal()">Хочу сайт</button></dialog>
+<dialog id="book"><h3>Гостевая книга</h3>Записки видны только в этом браузере.<div id="posts" class="note"></div><textarea id="msg" maxlength="400" placeholder="Вася был здесь..."></textarea><button onclick="if(msg.value.trim()){posts.textContent=msg.value.trim()+'\n'+posts.textContent;msg.value='';localStorage.posts=posts.textContent}">Оставить запись</button></dialog>
+<dialog id="brief"><h3>Новый проект.doc</h3><p>Заполни и скопируй заявку. Пока это черновик, он никуда не отправляется.</p><textarea id="draft" style="height:145px">Привет! Мне нужен сайт для …
+Задача сайта:
+Что нравится:
+Сроки и бюджет:
+Как со мной связаться:</textarea><button onclick="draft.select();navigator.clipboard.writeText(draft.value).then(()=>this.textContent='Скопировано!').catch(()=>this.textContent='Нажми Ctrl+C')">Скопировать заявку</button></dialog>
+<script>
+document.querySelectorAll('dialog').forEach(d=>{let b=document.createElement('button');b.textContent='Закрыть';b.onclick=()=>d.close();d.append(b);d.querySelector('h3').onclick=b.onclick})
+function vote(b){result.textContent=b.textContent+' — 100% (1 голос). Опрос окончен!';b.parentNode.querySelectorAll('button').forEach(x=>x.disabled=true)}
+let off=false,last=0
+pause.onclick=()=>{off=!off;document.body.classList.toggle('stop',off);document.querySelector('marquee')[off?'stop':'start']();document.querySelectorAll('header img').forEach(i=>i.style.visibility=off?'hidden':'visible');pause.textContent=off?'Вернуть кринж':'Унять блеск'}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)pause.click()
+onpointermove=e=>{if(off||e.timeStamp-last<55||e.pointerType!='mouse')return;last=e.timeStamp;let a=document.createElement('span');a.className='spark';a.textContent='✦';a.style.left=e.clientX+'px';a.style.top=e.clientY+'px';document.body.append(a);setTimeout(()=>a.remove(),600)}
+counter.textContent=String(localStorage.visits=Number(localStorage.visits||0)+1).padStart(6,'0')
+posts.textContent=localStorage.posts||''
+</script></body></html>
