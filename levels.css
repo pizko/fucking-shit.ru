@@ -69,7 +69,7 @@ html:is(.emo,.wolf,.card,.rich,.crash,.fear,.clean),#stage,#stage *{cursor:auto!
 .pitch button{border:none;background:#171717;color:white;width:auto;border-radius:40px;padding:16px 25px;font:16px Arial,roboto}
 .clean #actions #pause{border:none;font:14px Arial,roboto;color:#555;text-decoration:underline}
 @media(max-width:720px){#orbit{position:relative;display:block;width:56%;margin:0 auto 24px}#clean h2{font-size:11.5vw;margin:35px 0 15px}.brand span{font-size:12px}.brand{font-size:16px}.monster{height:33svh;max-height:80vw}}
-.fear body{max-width:990px;background:linear-gradient(#090202ef,#060202f5),url(reflection.png) center/cover fixed}
+.fear body{max-width:990px;background:#080303}
 .fear #stage{max-width:none}
 .fear .dead{font-size:clamp(21px,5.9vw,66px);font-weight:bold;letter-spacing:-.04em;text-shadow:3px 1px #531307}
 .fear .dead small{display:block;letter-spacing:.14em}
@@ -90,3 +90,20 @@ html:is(.emo,.wolf,.card,.rich,.crash,.fear,.clean),#stage,#stage *{cursor:auto!
 #fear #echo{color:#eb926f}
 @media(max-width:800px){#fear aside{font-size:16px}#fear h3{font-size:12px}.wire{font-size:13px}}
 #fear #soundSwitch{width:auto;margin:8px auto;padding:5px 14px;font:15px Georgia,lora,serif;cursor:pointer!important}
+.fear body{isolation:isolate}
+.wall{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;background:#070202}
+.wall i{position:absolute;inset:0 50% 0 0;background:url(rust.png) left top/200% 100% no-repeat;opacity:.68}
+.wall i+i{inset:0 0 0 50%;background-position:right top}
+.wall i:before,.wall i:after{content:"";position:absolute;inset:0;background:inherit;background-image:url(scream.png);opacity:0}
+.wall i:after{mask-image:radial-gradient(ellipse 42% 34% at 22% 30%,black,transparent)}
+.wall i+i:after{mask-image:radial-gradient(ellipse 38% 38% at 78% 36%,black,transparent)}
+@keyframes haunt{0%,14%,88%,100%{opacity:0}44%,60%{opacity:1}72%{opacity:.42}}
+@keyframes burn{0%,16%,62%,100%{opacity:0}32%{opacity:.7}47%{opacity:.25}54%{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+.wall i:before{animation:haunt 16s ease-in-out infinite}
+.wall i:after{filter:brightness(2.2);animation:burn 16s ease-in-out infinite}
+.wall i+i:before,.wall i+i:after{animation-duration:21s;animation-delay:-6s}
+}
+.fear .dead,.fear .lost{text-shadow:0 1px 5px black,0 0 8px black}
+@media(min-width:1150px){.fear body{max-width:min(990px,75vw)}}
+@media(max-width:1149px){.wall{position:relative;height:min(45vw,320px);margin:-7px -7px 0;mask-image:linear-gradient(black 68%,transparent)}.fear .dead{margin-top:-6vw;position:relative}}
