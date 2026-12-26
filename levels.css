@@ -1,0 +1,91 @@
+@font-face{font-family:lora;src:url(lora-cyrillic.woff2);unicode-range:U+0400-052F;font-display:swap}
+@font-face{font-family:lora;src:url(lora-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20BD,U+2190-21FF;font-display:swap}
+@font-face{font-family:roboto;src:url(roboto-cyrillic.woff2);unicode-range:U+0400-052F;font-display:swap}
+@font-face{font-family:roboto;src:url(roboto-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20BD,U+2190-21FF;font-display:swap}
+[hidden]{display:none!important}
+html:is(.emo,.wolf,.card,.rich,.crash,.fear,.clean),#stage,#stage *{cursor:auto!important}
+#stage button,#stage button *{cursor:pointer!important}
+#stage{max-width:780px;margin:auto;padding:2vh 0 24px}
+#rank{letter-spacing:.25em;font:14px monospace,roboto;margin:0 auto 16px}
+#stage h2{color:inherit;text-shadow:none;font-size:clamp(28px,5vw,58px);margin:15px 0}
+#actions #pause{max-width:100%;margin:22px auto 0;padding:12px 24px;border:2px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:bold}
+#actions #pause:hover{transform:translateY(-2px);text-decoration:underline}
+.emo body{background:repeating-conic-gradient(#101010 0 25%,#de0073 0 50%) 0 0/42px 42px;color:#ff3695}
+.emo #stage{background:#090909;border:4px dashed #ff0088;padding:22px 8px;overflow-wrap:anywhere}
+.emo .profile{background:#fd0086;color:black;font-weight:bold;padding:6px}
+.heart{font-size:clamp(68px,13vh,130px);transform:rotate(-13deg);filter:grayscale(1) drop-shadow(4px 3px #f08)}
+.emo blockquote{margin:18px auto;color:white;font:italic 24px Georgia,lora,serif}
+.emo #actions #pause{background:#ef0082;color:black}
+.wolf body{background:#090909;font:22px Georgia,lora,serif;color:#f4dfc7}
+.wolf #stage{max-width:620px}
+#wolf img{width:93%;border:1px solid;padding:5px}
+#wolf h2{font:small-caps bold clamp(26px,4vw,39px) Georgia,lora,serif}
+.wolf i{color:#f89969;font-size:16px}
+.card body{background:repeating-linear-gradient(175deg,#0090bc,#fff 5px,#3ef 13px,#097699 21px);color:#ab0050}
+.card #stage{background:radial-gradient(white,#ffefdf 56%,#ffb0ca);border:9px ridge gold;text-shadow:2px 2px white}
+#card{font:bold italic clamp(20px,3vw,34px) Georgia,lora,serif}
+#card h2{color:#fb0084;text-shadow:2px 2px white,4px 4px #80f}
+.kitty{font-size:clamp(50px,10vw,90px)}
+#card b{font:22px P;color:blue}
+.card #actions #pause{border:6px outset gold;background:#feff80}
+@media(prefers-reduced-motion:no-preference){#card div{animation:glow 1s alternate infinite}.kitty{animation-delay:-1s!important}}
+.rich body{background:radial-gradient(ellipse at top,#714400,#0f0b0b 70%) fixed;font:700 21px Arial,roboto,sans-serif}
+.rich #stage{max-width:640px}
+.rich b,.rich strong{color:#eaff36}
+#rich h2{font:italic 1000 clamp(34px,7vw,85px)/.98 Arial,roboto,sans-serif;letter-spacing:-.05em;background:linear-gradient(#ffbd26,white,#f1a414);background-clip:text;color:transparent}
+.lux{font-size:clamp(48px,10vw,95px)}
+#rich small{display:block;margin-top:24px;font:14px monospace,roboto;letter-spacing:.17em}
+#clock{font:60px monospace,roboto;color:#ffe265}
+.rich #actions #pause{background:#caff13;color:#111;border-radius:6px;box-shadow:0 6px #7f9429}
+.crash body{background:#0000aa;color:white;font:18px/1.5 monospace,roboto}
+#crash{text-align:left}
+#crash h2{font:bold clamp(18px,4vw,33px) monospace,roboto}
+.errors{position:relative;height:220px;color:black;font:15px Arial,roboto}
+.errors div{position:absolute;width:72%;background:#ece9d8;border:4px solid #1854eb;border-radius:8px;box-shadow:5px 5px 10px #0006;padding-bottom:22px}
+.errors div:nth-child(2){left:12%;top:46px}
+.errors div:nth-child(3){left:26%;top:92px}
+.errors b{display:block;padding:6px;background:linear-gradient(#4297ff,#003ddd);margin-bottom:20px;color:white}
+.fear body{background:#050303;color:#d9b49b;font:18px Georgia,lora,serif}
+.fear #stage{max-width:880px;padding:0}
+.fear #rank,.clean #rank{display:none}
+.dead{display:flex;align-items:center;justify-content:space-between;font:clamp(13px,3vw,23px) Georgia,lora;letter-spacing:.12em;color:#a4674e}
+.dead small{font:clamp(9px,1.8vw,13px) monospace,roboto;letter-spacing:.08em}
+.dead img{width:12%;max-width:72px;filter:saturate(.6) brightness(.75)}
+.monster{display:block;width:100%;height:clamp(230px,46svh,510px);object-fit:cover;mask-image:radial-gradient(ellipse,#000 43%,transparent 75%)}
+#fear h2{font:normal clamp(23px,4.4vw,43px)/1.07 Georgia,lora,serif;letter-spacing:-.025em;margin:0}
+#fear p{color:#bb8f79;font:16px/1.5 monospace,roboto;margin:18px 0}
+.fear #actions #pause{color:#e9c2a8;border:1px solid #77412d;box-shadow:inset 0 0 25px #3a0b06;margin-top:4px}
+.fear #actions #pause:hover{background:#49130d}
+.clean body{background:#f7f7f2;color:#151618;max-width:1320px;padding:3vw;font:18px Arial,roboto,sans-serif}
+.clean #stage{max-width:none;text-align:left}
+#clean{position:relative}
+.brand,.pitch{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #bbb;padding-bottom:22px;font-weight:bold;letter-spacing:-.04em}
+.brand span{font-size:14px;font-weight:400;letter-spacing:0}
+#clean h2{font:600 clamp(39px,8.2vw,110px)/.96 Arial,roboto,sans-serif;letter-spacing:-.075em;margin:10vh 0}
+#clean h2 span,#orbit{color:#ff4821}
+#orbit{position:absolute;right:0;top:11%;width:36%;stroke:currentColor;fill:none;stroke-width:1.2}
+.pitch{padding:24px 0;border-top:1px solid #bbb;gap:15px;flex-wrap:wrap}
+.pitch p{max-width:470px;margin:0;font:18px/1.4 Arial,roboto;letter-spacing:-.02em}
+.pitch button{border:none;background:#171717;color:white;width:auto;border-radius:40px;padding:16px 25px;font:16px Arial,roboto}
+.clean #actions #pause{border:none;font:14px Arial,roboto;color:#555;text-decoration:underline}
+@media(max-width:720px){#orbit{position:relative;display:block;width:56%;margin:0 auto 24px}#clean h2{font-size:11.5vw;margin:35px 0 15px}.brand span{font-size:12px}.brand{font-size:16px}.monster{height:33svh;max-height:80vw}}
+.fear body{max-width:990px;background:linear-gradient(#090202ef,#060202f5),url(reflection.png) center/cover fixed}
+.fear #stage{max-width:none}
+.fear .dead{font-size:clamp(21px,5.9vw,66px);font-weight:bold;letter-spacing:-.04em;text-shadow:3px 1px #531307}
+.fear .dead small{display:block;letter-spacing:.14em}
+.lost{margin:8px;color:#b48671}
+.wire{background:black;border:3px ridge #643529;color:#cf9272;padding:6px;margin:14px 0;font:15px monospace,roboto}
+#fear :is(article,button,a,.note,.panel){border-color:#5f3c30;background:linear-gradient(125deg,#220f09,#090505);color:#dcbaa1;font-family:Georgia,lora,serif}
+#fear h3{background:linear-gradient(90deg,#4c0e07,#1e0e0b);color:#d39b7e;font-family:monospace,roboto;overflow-wrap:anywhere}
+#fear h3:after{background:#261713;border-color:#583a29;color:#c58d6c}
+#fear .panel,#fear strong{color:#dc7450;background:#090303}
+#fear .monster{height:auto;mask-image:none;filter:contrast(1.09)}
+#fear h2{font-size:clamp(22px,3vw,34px);margin-top:8px}
+#fear #pause{color:#f5d6b7;border:2px outset #7c4532;background:#46130f;padding:12px 6px;max-width:95%;cursor:pointer!important}
+#fear :is(button,a):hover,#fear #pause:hover{background:#731910;color:white}
+#fear hr{background:#501308;height:1px}
+#fear .note{overflow-wrap:anywhere}
+#fear .note p{margin:13px 4px;color:#d4ad93}
+#fear nav a{cursor:pointer!important}
+#fear #echo{color:#eb926f}
+@media(max-width:800px){#fear aside{font-size:16px}#fear h3{font-size:12px}.wire{font-size:13px}}
