@@ -83,6 +83,7 @@ dialog::backdrop{background:#0007}
 <div class="scene" id="emo">
 <div class="profile">☠ xXx_Я_УмРу_БеЗ_ТеБя_xXx ☠</div>
 <div class="heart">💔</div>
+<div class="icq"><b>✿ &nbsp; ICQ 6.0 · ЗайКа_666</b><div id="chatlog" aria-live="polite">23:58 &lt;я&gt; ты тут?..</div><button id="icqSend">Отправить «ау»</button></div>
 <h2>Верните мне<br>мой 2007-й</h2>
 <p>Статус: не стучите в асю. Он опять онлайн и не пишет…</p>
 <blockquote>ты просил оставить побольше воздуха.<br>а я без тебя не дышу.</blockquote>
@@ -90,11 +91,11 @@ dialog::backdrop{background:#0007}
 </div>
 <div class="scene" id="wolf">
 <img src="wolf.svg" alt="Волк и тонированная девятка на закате">
-<h2>Волк не берёт предоплату.</h2><p>Потому что волк не делает сайты.<br>А мы берём.</p><i>© Брат, который шарит</i>
+<h2>Волк не берёт предоплату.</h2><p>Потому что волк не делает сайты.<br>А мы берём.</p><i>© Брат, который шарит</i><button class="extra" id="wisdom">Ещё одну, брат</button>
 </div>
 <div class="scene" id="card">
 <div>🌹🌷🌹🌷🌹🌷🌹</div><h2>С прекрасным<br>вторником!!!</h2>
-<div class="kitty">🌹🐱🌹</div>
+<div class="kitty">🌹🐱🌹</div><button class="extra" id="wish">Открытка на завтра 💌</button>
 <p>Пусть Господь хранит тебя<br>и резервные копии твоего сайта!</p>
 <b>Перешли 10 друзьям, и всё загрузится!</b><div>💖✨💖✨💖✨💖</div>
 </div>
@@ -103,12 +104,14 @@ dialog::backdrop{background:#0007}
 <h2>ИЗ НУЛЯ<br>В МИЛЛИАРД</h2>
 <div class="lux">🌴 🏎️ 🌴</div>
 <p>Научу тебя продавать курсы о том, как продавать курсы. Даже если ты кот.</p>
+<label class="money">Сколько часов в день ты готов не работать?
+<input id="hours" type="range" min="1" max="24" value="8"><output id="profit"></output></label>
 <del>999 990 ₽</del> <strong>БЕСПЛАТНО</strong><br>
 <small>ДО КОНЦА СКИДКИ</small><div id="clock">09:59</div>
 </div>
 <div class="scene" id="crash">
 <div class="errors"><div><b>explorer.exe　　　 ×</b>⚠ Слишком много стиля.</div><div><b>style.exe　　　 ×</b>⛔ Стиль не отвечает.</div><div><b>Ошибка　　　 ×</b>❌ Ошибка при выводе ошибки.</div></div>
-<h2>STYLISHNESS_OVERFLOW</h2><p>Веб-студия обнаружила проблему и остановила дизайн, чтобы предотвратить повреждение вашего чувства прекрасного.</p>
+<button id="fix" class="extra">Закрыть все ошибки</button><h2>STYLISHNESS_OVERFLOW</h2><p>Веб-студия обнаружила проблему и остановила дизайн, чтобы предотвратить повреждение вашего чувства прекрасного.</p>
 <p>*** STOP: 0x00000009<br>*** comic_sans.sys</p><p>Нажмите кнопку ниже для восстановления вкуса_</p>
 </div>
 <div class="scene" id="fear">
@@ -146,7 +149,7 @@ dialog::backdrop{background:#0007}
 <div class="brand">Fucking Shit® <span>Дизайн и разработка</span></div>
 <h2>Мы делаем<br>современные<br>сайты<span>.</span></h2>
 <svg viewBox="-180 -150 360 300" aria-hidden="true" id="orbit"></svg>
-<div class="pitch"><p>Проектируем, рисуем и пишем код. От первой схемы страницы до запуска магазина с тысячами товаров.</p><button onclick="brief.showModal()">Составить бриф ↗</button></div>
+<div class="selector" aria-label="Тип проекта"><button>Лендинг</button><button>Корпоративный сайт</button><button>Интернет-магазин</button></div><div class="pitch"><p>Проектируем, рисуем и пишем код. От первой схемы страницы до запуска магазина с тысячами товаров.</p><button onclick="brief.showModal()">Составить бриф ↗</button></div>
 </div>
 <div id="actions"></div>
 </div>
@@ -157,6 +160,7 @@ dialog::backdrop{background:#0007}
 Что нравится:
 Сроки и бюджет:
 Как со мной связаться:</textarea><button onclick="draft.select();navigator.clipboard.writeText(draft.value).then(()=>this.textContent='Скопировано!').catch(()=>this.textContent='Нажми Ctrl+C')">Скопировать заявку</button></dialog>
+<script defer src="scenes.js"></script>
 <script>
 document.querySelectorAll('dialog').forEach(d=>{let b=document.createElement('button');b.textContent='Закрыть';b.onclick=()=>d.close();d.append(b);d.querySelector('h3').onclick=b.onclick})
 function vote(yes){document.getElementById('result').textContent=yes?'У вас есть вкус':'Ну и съеби тогда на хуй'}
@@ -198,13 +202,21 @@ sound.onclick=()=>{
  if(quiet)track.pause()
  else startTrack()
 }
+function resumeLoop(e){
+ if(level!==8||quiet||!track.paused||document.hidden)return
+ if(e.target===sound||e.target===toggle)return
+ startTrack()
+}
+for(const event of ['click','keydown','pointerup','pageshow','focus','visibilitychange']){
+ addEventListener(event,resumeLoop,true)
+}
 addEventListener('pagehide',stopTrack)
 function render(n){
  level=n
  const {theme,label}=levels[n]
  const advanced=n>=3
  if(theme!=='fear')stopTrack()
- else if(!quiet)startTrack()
+ else {quiet=false;startTrack()}
  clearInterval(timer)
  document.documentElement.className=theme
  el('retro').hidden=advanced
@@ -221,6 +233,7 @@ function render(n){
   const tick=()=>{el('clock').textContent='0'+Math.floor(time/60)+':'+String(time%60).padStart(2,'0');time=time?time-1:599}
   tick();timer=setInterval(tick,1000)
  }
+ if(theme==='crash')document.querySelectorAll('.copyError').forEach(x=>x.remove())
  if(n>=3||n===0)window.scrollTo(0,0)
 }
 function echoVote(){el('echo').textContent='Ответ принят вчера в 03:17.'}

@@ -107,3 +107,21 @@ html:is(.emo,.wolf,.card,.rich,.crash,.fear,.clean),#stage,#stage *{cursor:auto!
 .fear .dead,.fear .lost{text-shadow:0 1px 5px black,0 0 8px black}
 @media(min-width:1150px){.fear body{max-width:min(990px,75vw)}}
 @media(max-width:1149px){.wall{position:relative;height:min(45vw,320px);margin:-7px -7px 0;mask-image:linear-gradient(black 68%,transparent)}.fear .dead{margin-top:-6vw;position:relative}}
+.burst{position:fixed;pointer-events:none;z-index:10;font-size:26px}
+#stage .extra{margin:14px auto;padding:8px 16px;width:fit-content;max-width:100%;font-size:17px}
+#stage .extra:hover{text-decoration:underline}
+.icq{background:#e8e8dc;color:#222;text-align:left;max-width:380px;margin:auto;font:15px Arial,roboto;border:3px outset #ddd}
+.icq b{background:#86bd30;display:block;padding:6px}
+#chatlog{white-space:pre-line;background:white;margin:5px;padding:8px;color:#1b3d94;line-height:1.5}
+.icq button{font:14px Arial,roboto}
+#wisdom{background:none;color:#ffd595;border:1px solid #aa7345}
+#wish{border:3px outset gold;color:#c04;background:#fffbd5}
+.money{display:block;padding:14px;margin:15px auto;max-width:400px;border:1px solid #ffcf52;border-radius:10px;font-size:16px}
+#hours{display:block;width:100%;accent-color:#eaff36;margin:14px 0}
+#profit{color:#eaff36;font-size:20px}
+#fix{background:#eeeadd;color:#111;font:15px roboto,Arial;border:3px outset white}
+.selector{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;position:relative}
+.selector button{font:15px Arial,roboto;width:auto;border-radius:22px;border:1px solid #aaa;color:#171717;padding:9px 15px;background:transparent}
+.selector button:is(:hover,[aria-pressed=true]){background:#151618;color:white}
+@media(prefers-reduced-motion:no-preference){.clean #orbit{animation:drift 50s linear infinite}@keyframes drift{to{transform:rotate(360deg)}}}
+.clean body{overflow-x:clip}#orbit{pointer-events:none}
