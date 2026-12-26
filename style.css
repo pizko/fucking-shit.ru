@@ -1,0 +1,19 @@
+html,body,body *{cursor:url("poop.svg") 12 2,auto!important}
+html.pink,.pink body,.pink body *{cursor:url("wand.svg") 9 8,auto!important}
+.pink body{background:linear-gradient(120deg,#ff4bb4,#ffb1e6 50%,#b885ff) fixed;color:#740047}
+.pink body:before,.pink body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:url(magic.svg);animation:glow 1s ease-in-out infinite alternate}
+.pink body:after{background-position:114px 87px;animation-delay:-1s}
+@keyframes glow{from{opacity:.12}to{opacity:1}}
+.pink h1{background:linear-gradient(white 30%,#ffb5eb 48%,#ff168c 53%,#fff 79%);background-clip:text;filter:drop-shadow(2px 3px #be0069) drop-shadow(0 0 5px white)}
+.pink :is(article,dialog,button,nav a,marquee,.badge){background:linear-gradient(#fff4fc,#fface0);border-color:#ffe8fc;color:#910054;border-radius:12px}
+.pink h3,.pink .cta,.pink .badge{background:linear-gradient(#ff79ca,#da006c);color:white;border-radius:8px}
+.pink :is(.hero,.panel,.note){background:radial-gradient(#fff8fd,#ffcaf0);border-color:white;color:#84005a!important;border-radius:10px}
+.pink .hero{background:radial-gradient(#fff9,#ffb4e5aa),url(magic.svg),#ffdef6}
+.pink h2{color:#e50078;text-shadow:2px 2px white,4px 4px #ff8bc9}
+.pink :is(.sub,.welcome,em){color:#930062;text-shadow:1px 1px white}
+.pink header img{filter:hue-rotate(95deg)}
+.pink .pc{filter:hue-rotate(285deg) drop-shadow(0 0 9px white)}
+.pink button:hover,.pink nav a:hover{background:#ff1493;color:white}
+#result:not(:empty){background:white;color:#8f0051;padding:6px;font-weight:bold}
+#pause{margin:10px auto;width:auto;padding:6px 16px}
+@media(prefers-reduced-motion:reduce){.pink body:before,.pink body:after{animation:none;opacity:.65}}
