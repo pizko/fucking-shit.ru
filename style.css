@@ -17,3 +17,26 @@ html.pink,.pink body,.pink body *{cursor:url("wand.svg") 9 8,auto!important}
 #result:not(:empty){background:white;color:#8f0051;padding:6px;font-weight:bold}
 #pause{margin:10px auto;width:auto;padding:6px 16px}
 @media(prefers-reduced-motion:reduce){.pink body:before,.pink body:after{animation:none;opacity:.65}}
+html.swag,.swag body,.swag body *{cursor:url(diamond.svg) 16 30,auto!important}
+.swag body{background:repeating-conic-gradient(from 6deg at 50% 45%,#050505 0 10deg,#341047 10deg 20deg) fixed;color:gold}
+.swag body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:url(cash.svg);background-size:230px 205px;animation:rain 4s linear infinite}
+@keyframes rain{to{background-position:230px 410px,110px 66px}}
+.swag h1{filter:drop-shadow(3px 4px #000) drop-shadow(0 0 7px gold) drop-shadow(0 0 10px #fa00ff)}
+.swag :is(article,dialog,marquee,.badge){background:linear-gradient(130deg,#8d5100,#fff096 23%,#d78800 40%,#fffabb 55%,#ffaa00 68%,#ffea70);border-color:#ffce00;box-shadow:0 0 12px #fff000;color:#17021b}
+.swag marquee,.swag h3,.swag .panel{background:#050505;color:#9fff00!important;text-shadow:1px 1px #ea00ff}
+.swag :is(button,nav a){background:linear-gradient(#383038,#030003);border-color:#ffe36a;color:#fff268;text-shadow:1px 1px #e600ae}
+.swag :is(button,nav a):hover,.swag #pause,.swag .cta{background:#bbff00;color:#100010;text-shadow:none;box-shadow:4px 4px #ff00b9}
+.swag .hero{background:radial-gradient(ellipse,#000 20%,#18001fbc),url(cash.svg);border:6px dotted gold}
+.swag .welcome{font-size:0}
+.swag .welcome:before{content:"💎  S W A G  •  3000%  💎";font:italic 1000 clamp(20px,3vw,34px) Impact,Arial,sans-serif;color:gold;text-shadow:3px 3px #fa00ad;display:block;transform:rotate(-4deg);margin:5px 0 16px}
+.swag .pc{filter:drop-shadow(0 0 10px #ffce00);animation:flexin .65s ease-in-out infinite alternate}
+@keyframes flexin{from{transform:rotate(-8deg) scale(.93)}to{transform:rotate(8deg) scale(1.05)}}
+.swag h2{color:#ffdc00;text-transform:uppercase;font:italic 1000 clamp(22px,3.3vw,38px)/1.08 Impact,Arial,sans-serif;text-shadow:2px 2px #000,4px 4px #ff00c8;overflow-wrap:anywhere}
+.swag .sub,.swag em{color:#aaff00;text-shadow:2px 2px #000;background:black}
+.swag header img{filter:sepia(1) saturate(6) drop-shadow(0 0 6px gold)}
+.swag .note{background:#19121d;color:white}
+.swag strong{color:gold}
+.swag .badge{font-size:0}
+.swag .badge:after{content:"THUG LIFE";font:900 13px Arial}
+.swag .badge:nth-child(even):after{content:"VIP ONLY"}
+@media(prefers-reduced-motion:reduce){.swag body:before{animation:none}}

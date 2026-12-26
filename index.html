@@ -89,13 +89,22 @@ function vote(yes){document.getElementById('result').textContent=yes?'У вас 
 const toggle=document.getElementById('pause')
 const off=matchMedia('(prefers-reduced-motion: reduce)').matches
 let last=0
+const levels=[
+ {theme:'',label:'✦ Добавить стиля ✦'},
+ {theme:'pink',label:'♥ Добавить еще стиля ♥'},
+ {theme:'swag',label:'💸 Вернуть как было 💸'}
+]
+let level=0
+toggle.removeAttribute('aria-pressed')
 toggle.onclick=()=>{
- const pink=document.documentElement.classList.toggle('pink')
- toggle.setAttribute('aria-pressed',pink)
- toggle.textContent=pink?'♥ Вернуть как было ♥':'✦ Добавить стиля ✦'
+ level=(level+1)%levels.length
+ const {theme,label}=levels[level]
+ document.documentElement.className=theme
+ toggle.textContent=label
+ document.querySelector('.pc').src=theme==='swag'?'boss.svg':'pc.svg'
 }
 if(off){document.body.classList.add('stop');document.querySelector('marquee').stop()}
-onpointermove=e=>{if(off||e.timeStamp-last<55||e.pointerType!='mouse')return;last=e.timeStamp;let a=document.createElement('span');a.className='spark';a.textContent='✦';a.style.left=e.clientX+'px';a.style.top=e.clientY+'px';document.body.append(a);setTimeout(()=>a.remove(),600)}
+onpointermove=e=>{if(off||e.timeStamp-last<55||e.pointerType!='mouse')return;last=e.timeStamp;let a=document.createElement('span');a.className='spark';a.textContent=levels[level].theme==='swag'?['💵','💎','🤑','🔥'][Math.floor(Math.random()*4)]:'✦';a.style.left=e.clientX+'px';a.style.top=e.clientY+'px';document.body.append(a);setTimeout(()=>a.remove(),600)}
 counter.textContent=String(localStorage.visits=Number(localStorage.visits||0)+1).padStart(6,'0')
 posts.textContent=localStorage.posts||''
 </script></body></html>

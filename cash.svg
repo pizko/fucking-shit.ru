@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="205">
+<g transform="translate(9 44) rotate(-23)" stroke="#0a6025"><rect width="83" height="36" fill="#40ff76"/><rect x="4" y="4" width="75" height="28" fill="#acff99"/><circle cx="41" cy="18" r="13" fill="#30eb76"/><text x="34" y="26" font-size="24" font-weight="bold">$</text></g>
+<g transform="translate(144 115) rotate(26)"><rect width="76" height="36" fill="#55ff46" stroke="green" stroke-width="4"/><text x="7" y="26" font-size="23" font-weight="bold" fill="#005027">$100</text></g>
+<path fill="#ffe000" d="M180 9L186 30 207 36 186 41 180 62 174 41 153 36 174 30Z"/>
+<text transform="translate(10 130) rotate(15)" font-family="Impact,sans-serif" font-weight="900" font-style="italic" font-size="33" fill="#fc09cd" stroke="#fff">SWAG</text>
+<path fill="cyan" stroke="white" stroke-width="2" d="M110 78L117 70H132L139 78 125 97Z M110 78H139 M117 70L125 97 132 70"/>
+</svg>
