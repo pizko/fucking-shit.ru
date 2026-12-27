@@ -1,4 +1,4 @@
-// Уровень 9: надписи замечают посетителя, печатаются и гниют. Фон и лицо не трогаем.
+// Уровень «безумие»: надписи замечают посетителя, печатаются и гниют. Фон и лицо не трогаем.
 (()=>{
  const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
  const wire=$('.wire'),wireHTML=wire.innerHTML,title=document.title
@@ -86,16 +86,16 @@
   else{document.title=title;const n=Math.round((Date.now()-left)/1000);if(left&&n>1)write('Тебя не было '+seconds(n)+'. Здесь прошло больше.')}
  })
  window.echoVote=()=>{$('#echo').textContent=['Ответ принят вчера в 03:17.','Вопрос был другой.','Вы уже отвечали. Молча.','Оба ответа неверные.'][votes++%4]}
- // Фон и музыка девятого уровня подтягиваются заранее, когда страница уже открылась
+ // Фон и музыка этого уровня подтягиваются заранее, когда страница уже открылась
  const keep=[]
  function preload(){
   if(navigator.connection?.saveData)return
   const pics=['rust.webp','scream.webp'].map(src=>{const i=new Image();i.src=src;keep.push(i);return i.decode().catch(()=>{})})
-  Promise.all(pics).then(()=>level===8?null:fetch('loop.mp3')).then(r=>r&&r.ok?r.blob():null).then(b=>{
-   if(b&&level!==8){track.src=URL.createObjectURL(b);track.preload='auto';track.load()}
+  Promise.all(pics).then(()=>levels[level].theme==='fear'?null:fetch('loop.mp3')).then(r=>r&&r.ok?r.blob():null).then(b=>{
+   if(b&&levels[level].theme!=='fear'){track.src=URL.createObjectURL(b);track.preload='auto';track.load()}
   }).catch(()=>{})
  }
  if(document.readyState==='complete')preload();else addEventListener('load',preload,{once:true})
  window.madness=yes=>yes?enter():leave()
- if(level===8)enter()
+ if(levels[level].theme==='fear')enter()
 })()

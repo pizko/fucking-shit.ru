@@ -108,6 +108,12 @@ dialog::backdrop{background:#0007}
 <del>999 990 ₽</del> <strong>БЕСПЛАТНО</strong><br>
 <small>ДО КОНЦА СКИДКИ</small><div id="clock">09:59</div>
 </div>
+<div class="scene ani" id="anime">
+<img class="ani-art" src="anime.webp" alt="Уставший дизайнер с катаной на крыше под огромной луной">
+<div class="ani-side" aria-hidden="true">最終修正</div>
+<h2><small>Серия 8</small>Последняя<br>правка</h2>
+<div class="ani-sub"><p id="subtitle" aria-live="polite">— Ты сказал, что эта правка будет последней.</p><button id="nextLine">Следующая реплика</button></div>
+</div>
 <div class="scene" id="crash">
 <div class="errors"><div><b>explorer.exe　　　 ×</b>⚠ Слишком много стиля.</div><div><b>style.exe　　　 ×</b>⛔ Стиль не отвечает.</div><div><b>Ошибка　　　 ×</b>❌ Ошибка при выводе ошибки.</div></div>
 <button id="fix" class="extra">Закрыть все ошибки</button><h2>STYLISHNESS_OVERFLOW</h2><p>Веб-студия обнаружила проблему и остановила дизайн, чтобы предотвратить повреждение вашего чувства прекрасного.</p>
@@ -160,6 +166,7 @@ dialog::backdrop{background:#0007}
 Как со мной связаться:</textarea><button onclick="draft.select();navigator.clipboard.writeText(draft.value).then(()=>this.textContent='Скопировано!').catch(()=>this.textContent='Нажми Ctrl+C')">Скопировать заявку</button></dialog>
 <script defer src="scenes.js"></script>
 <script defer src="madness.js"></script>
+<script defer src="anime.js"></script>
 <script>
 document.querySelectorAll('dialog').forEach(d=>{let b=document.createElement('button');b.textContent='Закрыть';b.onclick=()=>d.close();d.append(b);d.querySelector('h3').onclick=b.onclick})
 function vote(yes){document.getElementById('result').textContent=yes?'У вас есть вкус':'Ну и съеби тогда на хуй'}
@@ -174,6 +181,7 @@ const levels=[
  {theme:'wolf',label:'Дальше, брат →'},
  {theme:'card',label:'🌹 Передать привет дальше 🌹'},
  {theme:'rich',label:'ЗАБРАТЬ УСПЕХ →'},
+ {theme:'anime',label:'⚔ Разрубить'},
  {theme:'crash',label:'[ Продолжить ]'},
  {theme:'fear',label:'Разорвать бесконечную петлю'},
  {theme:'clean',label:'Вернуть как было, хуйня какая-то'}
@@ -190,7 +198,7 @@ track.volume=.35
 function startTrack(){track.play().catch(()=>{})}
 function stopTrack(){track.pause();if(track.readyState)track.currentTime=0}
 function resumeLoop(e){
- if(level!==8||!track.paused||document.hidden)return
+ if(levels[level].theme!=='fear'||!track.paused||document.hidden)return
  if(e.target===toggle)return
  startTrack()
 }
@@ -209,7 +217,7 @@ function render(n){
  el('retro').hidden=advanced
  el('stage').hidden=!advanced
  document.querySelectorAll('.scene').forEach(x=>x.hidden=x.id!==theme)
- el('rank').textContent='0'.concat(n+1).slice(-2)+' / 10'
+ el('rank').textContent='0'.concat(n+1).slice(-2)+' / 11'
  toggle.textContent=label
  document.querySelector('.pc').src=theme==='swag'?'boss.svg':'pc.svg'
  if(theme==='rich'){
@@ -221,7 +229,7 @@ function render(n){
  if(n>=3||n===0)window.scrollTo(0,0)
  window.madness?.(theme==='fear')
 }
-function fromHash(){const m=location.hash.match(/^#level-([1-9]|10)$/);if(m)render(Number(m[1])-1)}
+function fromHash(){const m=location.hash.match(/^#level-([1-9]|1[01])$/);if(m)render(Number(m[1])-1)}
 toggle.onclick=()=>{
  const next=(level+1)%levels.length
  history.replaceState(null,'','#level-'+(next+1))
