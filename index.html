@@ -50,7 +50,6 @@ dialog::backdrop{background:#0007}
 <header><img src="earth.gif" alt=""><h1>FUCKING-SHIT.RU</h1><img src="earth.gif" alt=""></header>
 <div class="sub">✧･ﾟ: *✧ Студия разработки современных сайтов ✧* :･ﾟ✧</div>
 <marquee scrollamount="4">★ Добро пожаловать в мой уголок Интернета!!! ★ Мама, не поднимай трубку, я выкладываю сайт!!! ★ Принимаем заказы на разработку ★ Добавь в избранное [Ctrl+D] ★</marquee>
-<span id="anchor"></span><button id="pause" aria-pressed="false">✦ Добавить стиля ✦</button>
 <main>
 <aside>
 <article><h3>Навигация</h3><nav><a href="#top">⌂ Главная</a><a href="#diary">✎ Дневничок</a><button onclick="services.showModal()">Что умеем?</button><button onclick="book.showModal()">Гостевая</button><button onclick="brief.showModal()">Заказать сайт</button></nav></article>
@@ -112,11 +111,12 @@ dialog::backdrop{background:#0007}
 <div class="scene" id="crash">
 <div class="errors"><div><b>explorer.exe　　　 ×</b>⚠ Слишком много стиля.</div><div><b>style.exe　　　 ×</b>⛔ Стиль не отвечает.</div><div><b>Ошибка　　　 ×</b>❌ Ошибка при выводе ошибки.</div></div>
 <button id="fix" class="extra">Закрыть все ошибки</button><h2>STYLISHNESS_OVERFLOW</h2><p>Веб-студия обнаружила проблему и остановила дизайн, чтобы предотвратить повреждение вашего чувства прекрасного.</p>
-<p>*** STOP: 0x00000009<br>*** comic_sans.sys</p><p>Нажмите кнопку ниже для восстановления вкуса_</p>
+<p>*** STOP: 0x00000009<br>*** comic_sans.sys</p><p>*** ВНИМАНИЕ: дальше страшно, резко и громко.<br>*** Слабонервным <a href="#level-10">сразу на выход</a>.</p><p>Нажмите кнопку ниже для восстановления вкуса_</p>
 </div>
 <div class="scene" id="fear">
 <div class="wall" aria-hidden="true"><i></i><i></i></div>
-<div class="dead"><img src="magma.svg" alt="Застывшая Земля в лавовых трещинах"><span>FUCKING-SHIT.RU<br><small>03:17:00 · 03:17:00 · 03:17:00</small></span><img src="magma.svg" alt=""></div>
+<button id="soundSwitch" type="button" aria-pressed="false">Включить звук</button>
+<div class="dead"><img src="magma.svg" alt="Застывшая Земля в лавовых трещинах"><span>FUCKING-SHIT.RU<br><small id="dead3">03:17:00 · 03:17:00 · 03:17:00</small></span><img src="magma.svg" alt=""></div>
 <div class="lost">Студия разработки современных сайтов</div>
 <div class="wire">Мама, не поднимай трубку. &nbsp; Я уже поднял. &nbsp; Там опять я.</div>
 <main>
@@ -126,12 +126,11 @@ dialog::backdrop{background:#0007}
 </aside>
 <section>
 <article><h3>index.htm — Моя домашняя страничка</h3>
-<img class="monster" src="reflection.png" alt="В стекле старого монитора проступает чужое лицо">
+<canvas class="monster" id="monster" width="836" height="470" role="img" aria-label="В стекле старого монитора проступает чужое лицо"></canvas>
 <h2>Жизнь конечна.<br>Какой смысл что-то делать?</h2>
 <p>Я отошёл от экрана.<br>Отражение осталось.</p>
 <audio id="loopTrack" preload="none" loop src="loop.mp3"></audio>
-<button id="soundSwitch" type="button" aria-pressed="false">Включить звук</button>
-<div id="exitLoop"></div></article>
+</article>
 <article id="entry"><h3>Дневничок веб-мастера.txt</h3><div class="note"><strong>03:17 &nbsp; // &nbsp; Первый пост</strong>
 <p>Дорогой дневник, я их слышу.</p>
 <p>Почему люди вокруг не такие? Сегодня в автобусе все повернули головы к окну. В стекле они продолжали смотреть на меня.</p>
@@ -140,9 +139,9 @@ dialog::backdrop{background:#0007}
 <strong>03:17 &nbsp; // &nbsp; Комментарий от admin</strong><p>Я тоже.</p></div></article>
 </section>
 <aside>
-<article><h3>Объявление</h3><div class="panel">ЗДЕСЬ БЫЛО<br>МОЁ ЛИЦО</div>Кто его заменил?</article>
+<article><h3>Объявление</h3><div class="panel" id="lostFace">ЗДЕСЬ БЫЛО<br>МОЁ ЛИЦО</div><span id="lostWho">Кто его заменил?</span></article>
 <article><h3>Опрос месяца</h3>Ты тоже их слышишь?<button onclick="echoVote()">Да</button><button onclick="echoVote()">Да</button><div id="echo" aria-live="polite"></div></article>
-<article><h3>Счётчик</h3>Людей в комнате:<div class="panel">000002</div>Я живу один.</article>
+<article><h3>Счётчик</h3>Людей в комнате:<div class="panel" id="people">000002</div><span id="alone">Я живу один.</span></article>
 </aside></main>
 </div>
 <div class="scene" id="clean">
@@ -151,8 +150,8 @@ dialog::backdrop{background:#0007}
 <svg viewBox="-180 -150 360 300" aria-hidden="true" id="orbit"></svg>
 <div class="selector" aria-label="Тип проекта"><button>Лендинг</button><button>Корпоративный сайт</button><button>Интернет-магазин</button></div><div class="pitch"><p>Проектируем, рисуем и пишем код. От первой схемы страницы до запуска магазина с тысячами товаров.</p><button onclick="brief.showModal()">Составить бриф ↗</button></div>
 </div>
-<div id="actions"></div>
 </div>
+<button id="pause">✦ Добавить стиля ✦</button>
 <dialog id="services"><h3>Услуги.exe</h3><div class="note"><strong>Дизайн и разработка</strong><p>Делаем лендинги, корпоративные сайты и интернет-магазины. Продумываем структуру, рисуем макет, пишем код и запускаем.</p>На телефоне всё работает. Блёстки — только с вашего согласия.</div><button onclick="services.close();brief.showModal()">Хочу сайт</button></dialog>
 <dialog id="book"><h3>Гостевая книга</h3>Записки видны только в этом браузере.<div id="posts" class="note"></div><textarea id="msg" maxlength="400" placeholder="Вася был здесь..."></textarea><button onclick="if(msg.value.trim()){posts.textContent=msg.value.trim()+'\n'+posts.textContent;msg.value='';localStorage.posts=posts.textContent}">Оставить запись</button></dialog>
 <dialog id="brief"><h3>Новый проект.doc</h3><p>Заполни и скопируй заявку. Пока это черновик, он никуда не отправляется.</p><textarea id="draft" style="height:145px">Привет! Мне нужен сайт для …
@@ -161,6 +160,7 @@ dialog::backdrop{background:#0007}
 Сроки и бюджет:
 Как со мной связаться:</textarea><button onclick="draft.select();navigator.clipboard.writeText(draft.value).then(()=>this.textContent='Скопировано!').catch(()=>this.textContent='Нажми Ctrl+C')">Скопировать заявку</button></dialog>
 <script defer src="scenes.js"></script>
+<script defer src="madness.js"></script>
 <script>
 document.querySelectorAll('dialog').forEach(d=>{let b=document.createElement('button');b.textContent='Закрыть';b.onclick=()=>d.close();d.append(b);d.querySelector('h3').onclick=b.onclick})
 function vote(yes){document.getElementById('result').textContent=yes?'У вас есть вкус':'Ну и съеби тогда на хуй'}
@@ -181,7 +181,6 @@ const levels=[
 ]
 let level=0,timer
 const el=id=>document.getElementById(id)
-toggle.removeAttribute('aria-pressed')
 for(let i=0;i<48;i++){
  const ring=document.createElementNS('http://www.w3.org/2000/svg','ellipse')
  Object.entries({cx:0,cy:0,rx:141,ry:58,transform:'rotate('+(i*3.75)+') translate('+24*Math.sin(i/8)+' 0)'}).forEach(([k,v])=>ring.setAttribute(k,v))
@@ -222,9 +221,6 @@ function render(n){
  el('retro').hidden=advanced
  el('stage').hidden=!advanced
  document.querySelectorAll('.scene').forEach(x=>x.hidden=x.id!==theme)
- if(theme==='fear')el('exitLoop').append(toggle)
- else if(advanced)el('actions').append(toggle)
- else el('anchor').after(toggle)
  el('rank').textContent='0'.concat(n+1).slice(-2)+' / 10'
  toggle.textContent=label
  document.querySelector('.pc').src=theme==='swag'?'boss.svg':'pc.svg'
@@ -235,8 +231,8 @@ function render(n){
  }
  if(theme==='crash')document.querySelectorAll('.copyError').forEach(x=>x.remove())
  if(n>=3||n===0)window.scrollTo(0,0)
+ window.madness?.(theme==='fear')
 }
-function echoVote(){el('echo').textContent='Ответ принят вчера в 03:17.'}
 function fromHash(){const m=location.hash.match(/^#level-([1-9]|10)$/);if(m)render(Number(m[1])-1)}
 toggle.onclick=()=>{
  const next=(level+1)%levels.length

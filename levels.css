@@ -8,14 +8,14 @@ html:is(.emo,.wolf,.card,.rich,.crash,.fear,.clean),#stage,#stage *{cursor:auto!
 #stage{max-width:780px;margin:auto;padding:2vh 0 24px}
 #rank{letter-spacing:.25em;font:14px monospace,roboto;margin:0 auto 16px}
 #stage h2{color:inherit;text-shadow:none;font-size:clamp(28px,5vw,58px);margin:15px 0}
-#actions #pause{max-width:100%;margin:22px auto 0;padding:12px 24px;border:2px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:bold}
-#actions #pause:hover{transform:translateY(-2px);text-decoration:underline}
+html:where(.emo,.wolf,.card,.rich,.crash,.clean) #pause{border:2px solid currentColor;background:#090909;color:inherit}
+#pause:hover{text-decoration:underline}
 .emo body{background:repeating-conic-gradient(#101010 0 25%,#de0073 0 50%) 0 0/42px 42px;color:#ff3695}
 .emo #stage{background:#090909;border:4px dashed #ff0088;padding:22px 8px;overflow-wrap:anywhere}
 .emo .profile{background:#fd0086;color:black;font-weight:bold;padding:6px}
 .heart{font-size:clamp(68px,13vh,130px);transform:rotate(-13deg);filter:grayscale(1) drop-shadow(4px 3px #f08)}
 .emo blockquote{margin:18px auto;color:white;font:italic 24px Georgia,lora,serif}
-.emo #actions #pause{background:#ef0082;color:black}
+.emo #pause{background:#ef0082;color:black}
 .wolf body{background:#090909;font:22px Georgia,lora,serif;color:#f4dfc7}
 .wolf #stage{max-width:620px}
 #wolf img{width:93%;border:1px solid;padding:5px}
@@ -27,7 +27,7 @@ html:is(.emo,.wolf,.card,.rich,.crash,.fear,.clean),#stage,#stage *{cursor:auto!
 #card h2{color:#fb0084;text-shadow:2px 2px white,4px 4px #80f}
 .kitty{font-size:clamp(50px,10vw,90px)}
 #card b{font:22px P;color:blue}
-.card #actions #pause{border:6px outset gold;background:#feff80}
+.card #pause{border:6px outset gold;background:#feff80}
 @media(prefers-reduced-motion:no-preference){#card div{animation:glow 1s alternate infinite}.kitty{animation-delay:-1s!important}}
 .rich body{background:radial-gradient(ellipse at top,#714400,#0f0b0b 70%) fixed;font:700 21px Arial,roboto,sans-serif}
 .rich #stage{max-width:640px}
@@ -36,7 +36,7 @@ html:is(.emo,.wolf,.card,.rich,.crash,.fear,.clean),#stage,#stage *{cursor:auto!
 .lux{font-size:clamp(48px,10vw,95px)}
 #rich small{display:block;margin-top:24px;font:14px monospace,roboto;letter-spacing:.17em}
 #clock{font:60px monospace,roboto;color:#ffe265}
-.rich #actions #pause{background:#caff13;color:#111;border-radius:6px;box-shadow:0 6px #7f9429}
+.rich #pause{background:#caff13;color:#111;border-radius:6px;box-shadow:0 6px #7f9429}
 .crash body{background:#0000aa;color:white;font:18px/1.5 monospace,roboto}
 #crash{text-align:left}
 #crash h2{font:bold clamp(18px,4vw,33px) monospace,roboto}
@@ -54,8 +54,8 @@ html:is(.emo,.wolf,.card,.rich,.crash,.fear,.clean),#stage,#stage *{cursor:auto!
 .monster{display:block;width:100%;height:clamp(230px,46svh,510px);object-fit:cover;mask-image:radial-gradient(ellipse,#000 43%,transparent 75%)}
 #fear h2{font:normal clamp(23px,4.4vw,43px)/1.07 Georgia,lora,serif;letter-spacing:-.025em;margin:0}
 #fear p{color:#bb8f79;font:16px/1.5 monospace,roboto;margin:18px 0}
-.fear #actions #pause{color:#e9c2a8;border:1px solid #77412d;box-shadow:inset 0 0 25px #3a0b06;margin-top:4px}
-.fear #actions #pause:hover{background:#49130d}
+.fear #pause{color:#e9c2a8;border:1px solid #77412d;box-shadow:inset 0 0 25px #3a0b06;margin-top:4px}
+.fear #pause:hover{background:#49130d}
 .clean body{background:#f7f7f2;color:#151618;max-width:1320px;padding:3vw;font:18px Arial,roboto,sans-serif}
 .clean #stage{max-width:none;text-align:left}
 #clean{position:relative}
@@ -67,7 +67,7 @@ html:is(.emo,.wolf,.card,.rich,.crash,.fear,.clean),#stage,#stage *{cursor:auto!
 .pitch{padding:24px 0;border-top:1px solid #bbb;gap:15px;flex-wrap:wrap}
 .pitch p{max-width:470px;margin:0;font:18px/1.4 Arial,roboto;letter-spacing:-.02em}
 .pitch button{border:none;background:#171717;color:white;width:auto;border-radius:40px;padding:16px 25px;font:16px Arial,roboto}
-.clean #actions #pause{border:none;font:14px Arial,roboto;color:#555;text-decoration:underline}
+.clean #pause{border:none;font:14px Arial,roboto;color:#555;text-decoration:underline}
 @media(max-width:720px){#orbit{position:relative;display:block;width:56%;margin:0 auto 24px}#clean h2{font-size:11.5vw;margin:35px 0 15px}.brand span{font-size:12px}.brand{font-size:16px}.monster{height:33svh;max-height:80vw}}
 .fear body{max-width:990px;background:#080303}
 .fear #stage{max-width:none}
@@ -81,8 +81,8 @@ html:is(.emo,.wolf,.card,.rich,.crash,.fear,.clean),#stage,#stage *{cursor:auto!
 #fear .panel,#fear strong{color:#dc7450;background:#090303}
 #fear .monster{height:auto;mask-image:none;filter:contrast(1.09)}
 #fear h2{font-size:clamp(22px,3vw,34px);margin-top:8px}
-#fear #pause{color:#f5d6b7;border:2px outset #7c4532;background:#46130f;padding:12px 6px;max-width:95%;cursor:pointer!important}
-#fear :is(button,a):hover,#fear #pause:hover{background:#731910;color:white}
+.fear #pause{color:#f5d6b7;border:2px outset #7c4532;background:#46130f;padding:12px 6px;max-width:95%;cursor:pointer!important}
+#fear :is(button,a):hover,.fear #pause:hover{background:#731910;color:white}
 #fear hr{background:#501308;height:1px}
 #fear .note{overflow-wrap:anywhere}
 #fear .note p{margin:13px 4px;color:#d4ad93}
@@ -92,9 +92,9 @@ html:is(.emo,.wolf,.card,.rich,.crash,.fear,.clean),#stage,#stage *{cursor:auto!
 #fear #soundSwitch{width:auto;margin:8px auto;padding:5px 14px;font:15px Georgia,lora,serif;cursor:pointer!important}
 .fear body{isolation:isolate}
 .wall{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;background:#070202}
-.wall i{position:absolute;inset:0 50% 0 0;background:url(rust.png) left top/200% 100% no-repeat;opacity:.68}
+.wall i{position:absolute;inset:0 50% 0 0;background:url(rust.webp) left top/200% 100% no-repeat;opacity:.68}
 .wall i+i{inset:0 0 0 50%;background-position:right top}
-.wall i:before,.wall i:after{content:"";position:absolute;inset:0;background:inherit;background-image:url(scream.png);opacity:0}
+.wall i:before,.wall i:after{content:"";position:absolute;inset:0;background:inherit;background-image:url(scream.webp);opacity:0}
 .wall i:after{mask-image:radial-gradient(ellipse 42% 34% at 22% 30%,black,transparent)}
 .wall i+i:after{mask-image:radial-gradient(ellipse 38% 38% at 78% 36%,black,transparent)}
 @keyframes haunt{0%,14%,88%,100%{opacity:0}44%,60%{opacity:1}72%{opacity:.42}}
@@ -125,3 +125,43 @@ html:is(.emo,.wolf,.card,.rich,.crash,.fear,.clean),#stage,#stage *{cursor:auto!
 .selector button:is(:hover,[aria-pressed=true]){background:#151618;color:white}
 @media(prefers-reduced-motion:no-preference){.clean #orbit{animation:drift 50s linear infinite}@keyframes drift{to{transform:rotate(360deg)}}}
 .clean body{overflow-x:clip}#orbit{pointer-events:none}
+
+#crash a{color:#ff0}
+#monster{aspect-ratio:836/470}
+.typed-wire{color:#ff7a45;min-height:2.6em}
+.typed-wire:after{content:"█";animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+#fear .note p.typed{color:#ff7a45}
+#lostFace{min-height:74px}
+#fear #lostFace.found{color:transparent;height:150px;background:#050100 url(face-calm.webp) 50% 12%/118% no-repeat}
+.presence,.scare{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.presence{z-index:20;background:url(face-calm.webp) 50% 22%/max(68vh,100vw) no-repeat;mix-blend-mode:screen;opacity:0}
+@media(min-width:801px){.presence{background-size:auto 150vh;mask-image:linear-gradient(90deg,transparent calc(50% - 49vh),#000 calc(50% - 25vh) calc(50% + 25vh),transparent calc(50% + 49vh))}}
+.scare{z-index:99;background:#000}
+.scare i{position:absolute;inset:-6%;background:url(face-scream.webp) 50% 30%/auto 118vh no-repeat;filter:contrast(1.2) brightness(1.15)}
+@media(min-width:801px){.scare i{background-size:auto 150vh;mask-image:linear-gradient(90deg,transparent calc(50% - 49vh),#000 calc(50% - 30vh) calc(50% + 30vh),transparent calc(50% + 49vh))}}
+#fear.m1 #lostFace.found{background-size:135%}
+@media(prefers-reduced-motion:no-preference){
+.wall{animation:breathe 9s ease-in-out infinite}
+.m1 .wall{animation-duration:4.5s}
+.m1 .wall i{opacity:.86}
+.m2 .wall{animation-duration:2.4s}
+.m2 .wall i{opacity:1}
+#lostFace{transition:background-size 25s linear}
+.m1 article{animation:sway 7s ease-in-out infinite alternate}
+.m1 aside article:nth-child(2n){animation-duration:9s;animation-direction:alternate-reverse}
+.m2 article{animation:warp 5s ease-in-out infinite alternate}
+.m2 .dead span{animation:warp 3s ease-in-out infinite alternate}
+}
+@keyframes breathe{50%{transform:scale(1.07)}}
+@keyframes sway{to{transform:rotate(.7deg) translateY(4px)}}
+@keyframes warp{0%{transform:skewX(-1.6deg) rotate(-.8deg)}50%{transform:scaleY(1.025) translateX(3px)}100%{transform:skewX(1.8deg) rotate(1.1deg)}}
+
+/* Главная кнопка: одно место и один размер на всех уровнях */
+html:root body>#pause{position:fixed;z-index:50;left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;max-width:400px;height:50px;margin:0 auto;padding:4px 14px;font-size:18px;line-height:1.15;font-weight:bold;box-shadow:0 4px 22px #000a}
+html:root body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+html:is(.emo,.wolf,.card,.rich,.crash,.fear,.clean) #pause{cursor:pointer!important}
+html.crash #pause{background:#0000aa}
+html.clean #pause{background:#f7f7f2;color:#333;border:1px solid #bbb;border-radius:30px;box-shadow:none}
+.fear body{overflow-x:clip}
+#fear #soundSwitch{position:fixed;z-index:40;top:8px;right:8px;margin:0;font-size:13px;padding:4px 9px}
