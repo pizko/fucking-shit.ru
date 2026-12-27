@@ -203,3 +203,7 @@ html.anime #pause:hover{background:#a30027;color:#fff}
 .c-toilet{left:17vw}.c-car{top:39vh}.c-cash{bottom:0}
 #rich h2{font-size:clamp(34px,5.6vw,72px);margin:8px 0}#rich .lux{font-size:54px;line-height:1.1}#rich p{margin:6px}#rich .money{margin:10px auto;padding:10px}#rich small{margin-top:12px}#rich #clock{line-height:1}
 }
+/* то же затемнение, что на странице, растворяется уже поверх видео */
+#film:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#17061780,transparent 28%,transparent 55%,#120312e6 88%);animation:lift 1.8s ease-in-out both}
+@keyframes lift{to{opacity:0}}
+#filmSub,#filmSkip{z-index:2}
