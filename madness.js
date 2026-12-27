@@ -51,18 +51,18 @@
   let been=1
   try{been=Number(localStorage.fearVisits||0)+1;localStorage.fearVisits=been}catch{}
   if(!off){after(3,rot);back()}
-  after(5,()=>write(been>1?'Опять ты. '+been+'-й раз. Кто тебя посылает?':'Кто-то читает мой дневник '+device+'. Я знаю, кто тебя прислал.'))
-  after(14,()=>write('Сейчас '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+'. В это время сосед включает дрель. Дрели у него нет.'))
-  after(21,()=>set($('#lostWho'),'Сосед носит похожее.'))
-  after(24,()=>write('Воздух пахнет железом. Все делают вид, что нет.'))
+  after(5,()=>write(been>1?'Ты вошёл '+been+'-й раз. Но ни разу не вышел.':'Кто-то читает мой дневник '+device+'. Буквы видно с обеих сторон.'))
+  after(14,()=>write('Сейчас '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+'. Это время уже было, только громче.'))
+  after(21,()=>set($('#lostWho'),'Оно мне жало.'))
+  after(24,()=>write('У тишины сегодня острые края.'))
   after(27,()=>set($('#fear h2'),'Я один здесь нормальный.'))
   after(31,()=>['НЕ','НАДО','БЫЛО','СЮДА','ЗАХОДИТЬ'].forEach((w,i)=>after(i*.7,()=>set(all('#fear nav a')[i],w))))
   after(35,()=>{set($('#people'),'000000');set($('#alone'),'Меня не посчитали.')})
-  after(38,()=>write('Ты здесь уже '+seconds(Math.round((performance.now()-start)/1000))+'. '+(scrolled?'Листаешь. Ищешь, где про тебя.':'Записываешь? Я тоже записываю.')))
-  after(47,()=>write('Продавщица сказала «приходите ещё». Откуда она знает, что я приду?'))
-  after(56,()=>write('ЭТО НЕ Я БОЛЕН. ЭТО ГОРОД.'))
-  after(67,()=>write('Сегодня мне улыбнулись четверо. Договорились.'))
-  const later=['В подъезде поменяли лампочку. Теперь меня видно.','Помыл руки. Всё равно пахнут городом.','Звонила мама. Голос её, слова не её.','РтовыоГОтваывортгримыв','Заказчик попросил поиграть со шрифтами. Я понял, на что он намекает.','Я спокоен. Я спокоен. Я спокоен. Я спокоен.']
+  after(38,()=>write('Ты здесь уже '+seconds(Math.round((performance.now()-start)/1000))+'. '+(scrolled?'Дна нет, я проверял.':'Шесть из них были не твои.')))
+  after(47,()=>write('Я закрыл глаза, а видно стало лучше.'))
+  after(56,()=>write('ПОЛ ПОМНИТ КАЖДЫЙ ШАГ'))
+  after(67,()=>write('Я выпрямил улицу. К утру она опять согнулась.'))
+  const later=['Я пересчитал пальцы. Сошлось. Это и подозрительно.','Во рту вкус чужого имени.','Стены стоят, только пока я на них злюсь.','РтовыоГОтваывортгримыв','Снег идёт вверх. Я никому не говорю.','Я спокоен. Я спокоен. Я спокоен. Я спокоен.']
   later.forEach((t,i)=>after(76+i*13,()=>write(t)))
  }
  function leave(){
@@ -77,9 +77,9 @@
  document.addEventListener('visibilitychange',()=>{
   if(!on)return
   if(document.hidden){left=Date.now();document.title='куда пошёл'}
-  else{document.title=title;const n=Math.round((Date.now()-left)/1000);if(left&&n>1)write('Тебя не было '+seconds(n)+'. Кому ты рассказал?')}
+  else{document.title=title;const n=Math.round((Date.now()-left)/1000);if(left&&n>1)write('Тебя не было '+seconds(n)+'. Здесь прошло больше.')}
  })
- window.echoVote=()=>{$('#echo').textContent=['Ответ принят вчера в 03:17.','Сосед ответил так же.','Вы сговорились.','Я всё записал.'][votes++%4]}
+ window.echoVote=()=>{$('#echo').textContent=['Ответ принят вчера в 03:17.','Вопрос был другой.','Вы уже отвечали. Молча.','Оба ответа неверные.'][votes++%4]}
  window.madness=yes=>yes?enter():leave()
  if(level===8)enter()
 })()
