@@ -51,19 +51,18 @@
   let been=1
   try{been=Number(localStorage.fearVisits||0)+1;localStorage.fearVisits=been}catch{}
   if(!off){after(3,rot);back()}
-  after(5,()=>write(been>1?'Ты вернулся. Уже '+been+'-й раз. Я считал.':'Кто-то открыл страницу '+device+'. Сидит и читает.'))
-  after(11,()=>set($('#people'),'000003'))
-  after(14,()=>write('Сейчас '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+'. Ты думаешь, что в комнате один.'))
-  after(21,()=>set($('#lostWho'),'Нашёл. Тебе идёт.'))
-  after(24,()=>write('Не оборачивайся.'))
-  after(27,()=>set($('#fear h2'),'Оно смотрит не в экран. Оно смотрит из него.'))
+  after(5,()=>write(been>1?'Опять ты. '+been+'-й раз. Кто тебя посылает?':'Кто-то читает мой дневник '+device+'. Я знаю, кто тебя прислал.'))
+  after(14,()=>write('Сейчас '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+'. В это время сосед включает дрель. Дрели у него нет.'))
+  after(21,()=>set($('#lostWho'),'Сосед носит похожее.'))
+  after(24,()=>write('Воздух пахнет железом. Все делают вид, что нет.'))
+  after(27,()=>set($('#fear h2'),'Я один здесь нормальный.'))
   after(31,()=>['НЕ','НАДО','БЫЛО','СЮДА','ЗАХОДИТЬ'].forEach((w,i)=>after(i*.7,()=>set(all('#fear nav a')[i],w))))
-  after(35,()=>{set($('#people'),'000007');set($('#alone'),'Мы живём один.')})
-  after(38,()=>write('Ты здесь уже '+seconds(Math.round((performance.now()-start)/1000))+'. '+(scrolled?'Листал вниз, искал, где это кончается.':'Даже не пошевелился. Правильно.')))
-  after(47,()=>write('Они говорят твоим голосом. Прислушайся.'))
-  after(56,()=>{set($('#people'),'999999');write('ОНО УЖЕ НЕ В МОНИТОРЕ')})
-  after(67,()=>write('Показалось.'))
-  const later=['Моргни. Когда ты моргаешь, оно ближе.','Это не музыка. Это дом.','Почему у тебя моё лицо?','РтовыоГОтваывортгримыв','Ты перечитываешь. Строчки уже другие.','Мама положила трубку. Мамы нет дома.']
+  after(35,()=>{set($('#people'),'000000');set($('#alone'),'Меня не посчитали.')})
+  after(38,()=>write('Ты здесь уже '+seconds(Math.round((performance.now()-start)/1000))+'. '+(scrolled?'Листаешь. Ищешь, где про тебя.':'Записываешь? Я тоже записываю.')))
+  after(47,()=>write('Продавщица сказала «приходите ещё». Откуда она знает, что я приду?'))
+  after(56,()=>write('ЭТО НЕ Я БОЛЕН. ЭТО ГОРОД.'))
+  after(67,()=>write('Сегодня мне улыбнулись четверо. Договорились.'))
+  const later=['В подъезде поменяли лампочку. Теперь меня видно.','Помыл руки. Всё равно пахнут городом.','Звонила мама. Голос её, слова не её.','РтовыоГОтваывортгримыв','Заказчик попросил поиграть со шрифтами. Я понял, на что он намекает.','Я спокоен. Я спокоен. Я спокоен. Я спокоен.']
   later.forEach((t,i)=>after(76+i*13,()=>write(t)))
  }
  function leave(){
@@ -77,10 +76,10 @@
  addEventListener('scroll',()=>{if(on&&scrollY>150)scrolled=true},{passive:true})
  document.addEventListener('visibilitychange',()=>{
   if(!on)return
-  if(document.hidden){left=Date.now();document.title='не уходи'}
-  else{document.title=title;const n=Math.round((Date.now()-left)/1000);if(left&&n>1)write('Тебя не было '+seconds(n)+'. Я всё это время смотрел с этой стороны.')}
+  if(document.hidden){left=Date.now();document.title='куда пошёл'}
+  else{document.title=title;const n=Math.round((Date.now()-left)/1000);if(left&&n>1)write('Тебя не было '+seconds(n)+'. Кому ты рассказал?')}
  })
- window.echoVote=()=>{$('#echo').textContent=['Ответ принят вчера в 03:17.','Они тоже тебя слышат.','Не так громко.','Ты нажал не сам.'][votes++%4]}
+ window.echoVote=()=>{$('#echo').textContent=['Ответ принят вчера в 03:17.','Сосед ответил так же.','Вы сговорились.','Я всё записал.'][votes++%4]}
  window.madness=yes=>yes?enter():leave()
  if(level===8)enter()
 })()

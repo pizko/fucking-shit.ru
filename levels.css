@@ -140,3 +140,4 @@ html.crash #pause{background:#0000aa}
 html.clean #pause{background:#f7f7f2;color:#333;border:1px solid #bbb;border-radius:30px;box-shadow:none}
 .fear body{overflow-x:clip}
 #fear #soundSwitch{position:fixed;z-index:40;top:8px;right:8px;margin:0;font-size:13px;padding:4px 9px}
+@media(max-width:800px){.wire{min-height:54px;display:grid;place-items:center}.typed-wire{display:block}}
