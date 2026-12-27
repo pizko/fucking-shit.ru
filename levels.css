@@ -89,7 +89,6 @@ html:where(.emo,.wolf,.card,.rich,.crash,.clean) #pause{border:2px solid current
 #fear nav a{cursor:pointer!important}
 #fear #echo{color:#eb926f}
 @media(max-width:800px){#fear aside{font-size:16px}#fear h3{font-size:12px}.wire{font-size:13px}}
-#fear #soundSwitch{width:auto;margin:8px auto;padding:5px 14px;font:15px Georgia,lora,serif;cursor:pointer!important}
 .fear body{isolation:isolate}
 .wall{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;background:#070202}
 .wall i{position:absolute;inset:0 50% 0 0;background:url(rust.webp) left top/200% 100% no-repeat;opacity:.68}
@@ -139,5 +138,4 @@ html:is(.emo,.wolf,.card,.rich,.crash,.fear,.clean) #pause{cursor:pointer!import
 html.crash #pause{background:#0000aa}
 html.clean #pause{background:#f7f7f2;color:#333;border:1px solid #bbb;border-radius:30px;box-shadow:none}
 .fear body{overflow-x:clip}
-#fear #soundSwitch{position:fixed;z-index:40;top:8px;right:8px;margin:0;font-size:13px;padding:4px 9px}
 @media(max-width:800px){.wire{min-height:54px;display:grid;place-items:center}.typed-wire{display:block}}
