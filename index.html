@@ -99,6 +99,20 @@ dialog::backdrop{background:#0007}
 <b>Перешли 10 друзьям, и всё загрузится!</b><div>💖✨💖✨💖✨💖</div>
 </div>
 <div class="scene" id="rich">
+<div class="collage" aria-hidden="true">
+<figure class="c-burj"><img src="rich/burj.webp" alt=""><figcaption>Я ТУТ ЖИВУ</figcaption></figure>
+<figure class="c-penthouse"><img src="rich/penthouse.webp" alt=""><figcaption>МОЙ ПЕНТХАУС</figcaption></figure>
+<figure class="c-car"><img src="rich/car.webp" alt=""><figcaption>НЕ АРЕНДА!!!</figcaption></figure>
+<figure class="c-yacht"><img src="rich/yacht.webp" alt=""></figure>
+<figure class="c-jet"><img src="rich/jet.webp" alt=""><figcaption>МОЙ, ЧЕСТНО</figcaption></figure>
+<figure class="c-cash"><img src="rich/cash.webp" alt=""><figcaption>1 ДЕНЬ РАБОТЫ</figcaption></figure>
+<figure class="c-bath"><img src="rich/bath.webp" alt=""></figure>
+<figure class="c-boss"><img src="rich/boss.webp" alt=""><figcaption>МОЙ УЧЕНИК</figcaption></figure>
+<figure class="c-cat"><img src="rich/cat.webp" alt=""><figcaption>НАЧИНАЛ С НУЛЯ</figcaption></figure>
+<figure class="c-toilet"><img src="rich/toilet.webp" alt=""><figcaption>VIP</figcaption></figure>
+<figure class="c-tiger"><img src="rich/tiger.webp" alt=""><figcaption>ТОЖЕ КУПИЛ КУРС</figcaption></figure>
+<figure class="c-falcon"><img src="rich/falcon.webp" alt=""></figure>
+</div>
 <b>● ПРЯМО СЕЙЧАС &nbsp; / &nbsp; ДУБАЙ</b>
 <h2>ИЗ НУЛЯ<br>В МИЛЛИАРД</h2>
 <div class="lux">🌴 🏎️ 🌴</div>
@@ -106,7 +120,7 @@ dialog::backdrop{background:#0007}
 <label class="money">Сколько часов в день ты готов не работать?
 <input id="hours" type="range" min="1" max="24" value="8"><output id="profit"></output></label>
 <del>999 990 ₽</del> <strong>БЕСПЛАТНО</strong><br>
-<small>ДО КОНЦА СКИДКИ</small><div id="clock">09:59</div>
+<small id="saleNote">ДО КОНЦА СКИДКИ</small><div id="clock">09:59</div><div id="despair" role="status" hidden>Ты настолько отчаялся?</div>
 </div>
 <div class="scene ani" id="anime">
 <img class="ani-art ani-idle" src="anime.webp" alt="Уставший дизайнер с катаной на крыше под огромной луной">
@@ -224,8 +238,16 @@ function render(n){
  toggle.textContent=label
  document.querySelector('.pc').src=theme==='swag'?'boss.svg':'pc.svg'
  if(theme==='rich'){
-  let time=599
-  const tick=()=>{el('clock').textContent='0'+Math.floor(time/60)+':'+String(time%60).padStart(2,'0');time=time?time-1:599}
+  // ?t=10 в адресе — короткий таймер для проверки
+  const end=Date.now()+(Number(new URLSearchParams(location.search).get('t'))||599)*1000
+  el('despair').hidden=true;el('saleNote').textContent='ДО КОНЦА СКИДКИ'
+  const tick=()=>{
+   const time=Math.max(0,Math.ceil((end-Date.now())/1000))
+   el('clock').textContent=String(Math.floor(time/60)).padStart(2,'0')+':'+String(time%60).padStart(2,'0')
+   if(time)return
+   clearInterval(timer);el('saleNote').textContent='СКИДКА ЗАКОНЧИЛАСЬ'
+   el('despair').hidden=false;el('despair').scrollIntoView({block:'center'})
+  }
   tick();timer=setInterval(tick,1000)
  }
  if(theme==='crash')document.querySelectorAll('.copyError').forEach(x=>x.remove())

@@ -173,3 +173,39 @@ html.anime #pause:hover{background:#a30027;color:#fff}
 .struck .ani-side{visibility:hidden}
 @media(max-aspect-ratio:1/1){.struck .ani-slash{animation:whip .5s cubic-bezier(.5,0,.2,1)}}
 @keyframes whip{0%,25%{object-position:98% 30%}100%{object-position:50% 30%}}
+
+/* Дубай: коллаж, вырезанный в Паинте */
+.rich #stage{position:relative;z-index:1}
+#rich{background:#0f0b0bd9;border:4px ridge #ffcf52;padding:14px 12px 18px}
+.collage{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.collage figure{position:absolute;margin:0;width:var(--w);rotate:var(--r,0deg)}
+.collage img{display:block;width:100%;image-rendering:pixelated}
+.collage figcaption{position:absolute;left:50%;bottom:4%;translate:-50%;white-space:nowrap;font:bold 21px/1 "Comic Sans MS",P,cursive;color:red;-webkit-text-stroke:5px #ff0;paint-order:stroke fill;rotate:-6deg}
+.c-penthouse{--w:max(31vw,210px);--r:-4deg;left:-3vw;top:-2vh}
+.c-burj{--w:max(13vw,95px);--r:7deg;right:16vw;top:-3vh}
+.c-jet{--w:max(26vw,180px);--r:-9deg;right:-5vw;top:1vh}
+.c-boss{--w:max(23vw,150px);--r:5deg;left:-2vw;bottom:-2vh}
+.c-cat{--w:max(21vw,150px);--r:-6deg;right:-1vw;bottom:-1vh}
+.c-car{--w:max(23vw,160px);--r:11deg;left:4vw;top:36vh}
+.c-yacht{--w:max(20vw,150px);--r:-14deg;right:3vw;top:30vh}
+.c-cash{--w:max(17vw,130px);--r:4deg;left:16vw;bottom:-5vh}
+.c-bath{--w:max(16vw,130px);--r:9deg;right:17vw;bottom:-3vh}
+.c-toilet{--w:max(9vw,70px);--r:-17deg;left:20vw;top:27vh}
+.c-tiger{--w:max(18vw,130px);--r:3deg;right:8vw;top:51vh}
+.c-falcon{--w:max(7vw,58px);--r:15deg;left:1vw;top:29vh}
+#despair{margin:14px auto 0;font:italic 1000 clamp(27px,5.4vw,46px)/1.05 Arial,roboto,sans-serif;color:#fff;background:#d50000;padding:12px;rotate:-2deg}
+@media(max-width:800px){
+#rich{background:#0f0b0bb8;margin:26vw 0 42vw}
+.collage figcaption{font-size:14px;-webkit-text-stroke-width:4px}
+.collage{position:absolute;inset:-7px -7px -90px}
+.c-penthouse{--w:52vw;left:-4vw;top:-1vw}.c-burj{--w:19vw;right:32vw;top:0}.c-jet{--w:46vw;right:-9vw;top:3vw}
+.c-car{--w:48vw;left:-22vw;top:42%}.c-yacht{--w:48vw;right:-24vw;top:36%}.c-toilet{--w:20vw;left:-6vw;top:27%}.c-falcon{--w:18vw;left:auto;right:-4vw;top:58%}
+.c-boss{--w:42vw;left:-6vw;bottom:0}.c-cat{--w:39vw;right:-3vw;bottom:0}.c-cash{--w:36vw;left:29vw;bottom:-2vw}.c-bath{--w:34vw;right:28vw;bottom:24vw}.c-tiger{--w:42vw;right:-14vw;bottom:36vw;top:auto}
+}
+.c-penthouse figcaption{bottom:auto;top:44%}
+.c-cash figcaption{bottom:auto;top:32%}
+@media(min-width:801px){
+.c-burj{right:14vw}.c-burj figcaption{left:62%;bottom:26%}
+.c-toilet{left:17vw}.c-car{top:39vh}.c-cash{bottom:0}
+#rich h2{font-size:clamp(34px,5.6vw,72px);margin:8px 0}#rich .lux{font-size:54px;line-height:1.1}#rich p{margin:6px}#rich .money{margin:10px auto;padding:10px}#rich small{margin-top:12px}#rich #clock{line-height:1}
+}
