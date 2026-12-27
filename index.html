@@ -124,8 +124,7 @@ dialog::backdrop{background:#0007}
 </div>
 <div class="scene ani" id="anime">
 <img class="ani-art ani-idle" src="anime.webp" alt="Уставший дизайнер с катаной на крыше под огромной луной">
-<img class="ani-art ani-slash" src="slash.webp" alt="">
-<div class="ani-speed" aria-hidden="true"></div>
+
 <div class="ani-side" aria-hidden="true">最終修正</div>
 <h2><small>Серия 8</small>Последняя<br>правка</h2>
 <div class="ani-sub"><p id="subtitle" aria-live="polite">— Ты сказал, что эта правка будет последней.</p><button id="nextLine">Следующая реплика</button></div>
@@ -173,6 +172,7 @@ dialog::backdrop{background:#0007}
 </div>
 </div>
 <button id="pause">✦ Добавить стиля ✦</button>
+<div id="film" hidden><video id="filmVideo" src="slash.mp4" preload="none" playsinline disablepictureinpicture></video><p id="filmSub">Если не закажешь сайт,<br>я изрублю тебя на куски, сука!</p><button id="filmSkip" type="button">Пропустить</button></div>
 <dialog id="services"><h3>Услуги.exe</h3><div class="note"><strong>Дизайн и разработка</strong><p>Делаем лендинги, корпоративные сайты и интернет-магазины. Продумываем структуру, рисуем макет, пишем код и запускаем.</p>На телефоне всё работает. Блёстки — только с вашего согласия.</div><button onclick="services.close();brief.showModal()">Хочу сайт</button></dialog>
 <dialog id="book"><h3>Гостевая книга</h3>Записки видны только в этом браузере.<div id="posts" class="note"></div><textarea id="msg" maxlength="400" placeholder="Вася был здесь..."></textarea><button onclick="if(msg.value.trim()){posts.textContent=msg.value.trim()+'\n'+posts.textContent;msg.value='';localStorage.posts=posts.textContent}">Оставить запись</button></dialog>
 <dialog id="brief"><h3>Новый проект.doc</h3><p>Заполни и скопируй заявку. Пока это черновик, он никуда не отправляется.</p><textarea id="draft" style="height:145px">Привет! Мне нужен сайт для …
