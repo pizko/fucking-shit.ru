@@ -29,7 +29,7 @@
     o.frequency.value=hz;g.gain.setValueAtTime(.001,at);g.gain.exponentialRampToValueAtTime(.16/(i+1),at+.008);g.gain.exponentialRampToValueAtTime(.0001,at+1.3-i*.2)
     o.connect(g).connect(out);o.start(at);o.stop(at+1.4)
    })
-   const o=ac.createOscillator(),g=ac.createGain(),at=t+.62
+   const o=ac.createOscillator(),g=ac.createGain(),at=t+.76
    o.frequency.setValueAtTime(120,at);o.frequency.exponentialRampToValueAtTime(35,at+.3)
    g.gain.setValueAtTime(.9,at);g.gain.exponentialRampToValueAtTime(.001,at+.4);o.connect(g).connect(out);o.start(at);o.stop(at+.42)
   }catch{}
@@ -44,7 +44,7 @@
  let cutting=false
  function cut(go){
   if(cutting)return
-  cutting=true;sound()
+  cutting=true;sound();scene.classList.add('struck')
   const W=innerWidth,H=innerHeight,r=toggle.getBoundingClientRect(),trash=[]
   // две половинки кнопки
   const look=getComputedStyle(toggle),pieces=[[[0,0],[62,0],[38,100],[0,100]],[[62,0],[100,0],[100,100],[38,100]]].map(poly=>{
@@ -75,8 +75,8 @@
    })
    pieces.forEach((g,i)=>{const s=i?1:-1;g.animate([{transform:`translate(${s*7}px,${s*5}px)`},{transform:`translate(${s*90}px,-40px) rotate(${s*20}deg)`,offset:.35},{transform:`translate(${s*190}px,260px) rotate(${s*95}deg)`}],{duration:850,fill:'forwards',easing:'ease-in'})})
    document.querySelectorAll('.blade').forEach(b=>b.animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards'}))
-   setTimeout(()=>{trash.forEach(x=>x.remove());cutting=false},920)
-  },620)
+   setTimeout(()=>{trash.forEach(x=>x.remove());scene.classList.remove('struck');cutting=false},920)
+  },760)
  }
  const go=toggle.onclick
  toggle.onclick=()=>levels[level].theme==='anime'&&!off?cut(go):go()

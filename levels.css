@@ -162,3 +162,14 @@ html.anime #pause:hover{background:#a30027;color:#fff}
 .blade{position:fixed;z-index:95;height:6px;pointer-events:none;filter:drop-shadow(0 0 7px #fff) drop-shadow(0 0 16px #ff2a5c)}
 .ghost{position:fixed;z-index:90;display:grid;place-items:center;box-sizing:border-box;pointer-events:none}
 @media(max-width:800px){.ani h2,#stage .ani h2{top:9vh}.ani-side{top:9vh}}
+
+/* кадр удара */
+.ani-slash,.ani-speed{visibility:hidden}
+.struck .ani-slash,.struck .ani-speed{visibility:visible}
+.struck .ani-slash{animation:punch .4s cubic-bezier(.1,.8,.3,1)}
+.half .ani-slash,.half .ani-speed{animation:none!important}
+.ani-speed{position:absolute;inset:-10%;background:repeating-conic-gradient(from 0deg at 50% 45%,#fff0 0 3.1deg,#ffffffb0 3.3deg 3.6deg,#fff0 3.9deg 7.7deg,#ffffff80 7.9deg 8.1deg,#fff0 8.4deg 11deg);mask-image:radial-gradient(ellipse 60% 62% at 50% 45%,transparent 62%,#000)}
+@keyframes punch{from{transform:scale(1.16) translate(-1.5%,1.5%)}to{transform:none}}
+.struck .ani-side{visibility:hidden}
+@media(max-aspect-ratio:1/1){.struck .ani-slash{animation:whip .5s cubic-bezier(.5,0,.2,1)}}
+@keyframes whip{0%,25%{object-position:98% 30%}100%{object-position:50% 30%}}

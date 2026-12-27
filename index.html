@@ -109,7 +109,9 @@ dialog::backdrop{background:#0007}
 <small>ДО КОНЦА СКИДКИ</small><div id="clock">09:59</div>
 </div>
 <div class="scene ani" id="anime">
-<img class="ani-art" src="anime.webp" alt="Уставший дизайнер с катаной на крыше под огромной луной">
+<img class="ani-art ani-idle" src="anime.webp" alt="Уставший дизайнер с катаной на крыше под огромной луной">
+<img class="ani-art ani-slash" src="slash.webp" alt="">
+<div class="ani-speed" aria-hidden="true"></div>
 <div class="ani-side" aria-hidden="true">最終修正</div>
 <h2><small>Серия 8</small>Последняя<br>правка</h2>
 <div class="ani-sub"><p id="subtitle" aria-live="polite">— Ты сказал, что эта правка будет последней.</p><button id="nextLine">Следующая реплика</button></div>
@@ -167,6 +169,7 @@ dialog::backdrop{background:#0007}
 <script defer src="scenes.js"></script>
 <script defer src="madness.js"></script>
 <script defer src="anime.js"></script>
+<script defer src="wind.js"></script>
 <script>
 document.querySelectorAll('dialog').forEach(d=>{let b=document.createElement('button');b.textContent='Закрыть';b.onclick=()=>d.close();d.append(b);d.querySelector('h3').onclick=b.onclick})
 function vote(yes){document.getElementById('result').textContent=yes?'У вас есть вкус':'Ну и съеби тогда на хуй'}
