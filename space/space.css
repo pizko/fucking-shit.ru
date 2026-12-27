@@ -1,0 +1,116 @@
+@font-face{font-family:Geologica;src:url(geologica-cyrillic.woff2);font-weight:200 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Geologica;src:url(geologica-latin.woff2);font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20BD,U+2122}
+@font-face{font-family:Pangolin;src:url(../pangolin.ttf);font-display:swap}
+:root{--space:#04060c;--bone:#eef0ea;--soft:#b9c2d0;--air:#8fc3ff;--sun:#ffed00;--pad:clamp(18px,5vw,84px);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html{background:var(--space);color:var(--bone);scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;font:300 clamp(17px,1.25vw,20px)/1.5 Geologica,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+.skip{position:fixed;left:12px;top:-80px;z-index:50;background:var(--sun);color:#10121a;padding:12px 18px}.skip:focus{top:12px}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;background:var(--space) url(../stars.png)}
+
+/* вступление */
+#intro{display:none;position:fixed;inset:0;z-index:20;pointer-events:none}
+#intro p{position:absolute;left:var(--pad);right:var(--pad);bottom:19vh;margin:auto;max-width:21em;text-align:center;font-weight:250;font-size:clamp(25px,3.3vw,52px);line-height:1.18;text-wrap:balance;text-shadow:0 0 26px #04060c,0 0 10px #04060c;opacity:0;transition:opacity .55s}
+#intro p.on{opacity:1}
+#skipIntro{display:none;position:fixed;right:var(--pad);top:22px;z-index:21;background:#04060c99;border:1px solid #ffffff66;color:inherit;font:inherit;font-size:16px;padding:10px 18px;border-radius:4px;cursor:pointer}
+.intro #intro,.intro #skipIntro{display:block}
+.top,main,footer,#ship,#style90{transition:opacity 1s .1s}
+.intro :is(.top,main,footer,#ship,#style90){opacity:0;visibility:hidden}
+
+/* шапка */
+.top{position:fixed;z-index:10;left:0;right:0;top:0;display:flex;align-items:center;gap:clamp(16px,2.4vw,38px);padding:14px var(--pad);font-size:17px}
+.top:before{content:"";position:absolute;inset:0 0 -26px;z-index:-1;background:linear-gradient(#04060cf0 40%,#04060c00);pointer-events:none}
+.top a:not(.cta){text-decoration:none;padding:8px 0}
+.name{font-weight:700;letter-spacing:-.03em;font-size:21px;margin-right:auto;white-space:nowrap}
+.top nav{display:flex;gap:inherit}.top nav a:hover{color:var(--sun)}
+.cta{display:inline-block;background:var(--sun);color:#10121a;font:600 18px/1.2 Geologica,system-ui,sans-serif;text-decoration:none;border:0;border-radius:4px;padding:18px 28px;cursor:pointer;transition:background .2s}
+.cta:hover{background:#fff}
+.cta.small{font-size:16px;padding:12px 18px;white-space:nowrap}
+.plain{text-underline-offset:.28em;text-decoration-thickness:1px;text-decoration-color:#ffffff80}.plain:hover{color:var(--sun);text-decoration-color:currentColor}
+
+section{position:relative;padding:0 var(--pad)}
+h2{font-weight:250;font-size:clamp(36px,5.6vw,92px);line-height:1.02;letter-spacing:-.045em;text-wrap:balance;max-width:13em}
+h3{font-weight:500;font-size:clamp(24px,2.3vw,38px);line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+.dock{position:absolute;width:0;height:0}
+
+.hero{min-height:100svh;padding-top:clamp(104px,17vh,190px);padding-bottom:110px}
+h1{font-weight:250;font-size:clamp(39px,6.5vw,112px);line-height:1;letter-spacing:-.05em;max-width:9.6em;text-wrap:balance;text-shadow:0 0 40px #04060c80}
+.hero-side{margin-top:clamp(24px,4vh,46px);max-width:31em;text-shadow:0 0 16px #04060c,0 0 5px #04060c}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:26px}.go .cta{text-shadow:none}
+
+/* работы */
+.works{padding-top:14vh}
+.w{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;margin-top:clamp(110px,20vh,230px)}
+.shot{position:relative;display:block;grid-column:1/9;grid-row:1}
+.shot img{display:block;height:auto}
+.desk{width:100%;border-radius:6px;box-shadow:0 0 0 1px #ffffff24}
+.phone{position:absolute;width:21%;right:-5%;bottom:-9%;border-radius:14px;box-shadow:0 0 0 5px #04060c,0 0 0 6px #ffffff40;transition:transform .5s var(--ease)}
+.shot:hover .phone{transform:translateY(-4%)}
+.txt{grid-column:9/13;grid-row:1;padding-left:26%;padding-bottom:4%}
+.txt p{margin:14px 0 16px;color:var(--soft)}
+.w-first .shot{grid-column:1/13}.w-first .phone{right:3%}
+.w-first .txt{grid-column:1/8;grid-row:2;padding:34px 0 0}
+.w-right .shot{grid-column:5/13}.w-right .phone{right:-2%}
+.w-right .txt{grid-column:1/5;padding:0 16% 4% 0}
+.w-wide{margin-inline:calc(var(--pad)*-1)}
+.w-wide .shot{grid-column:1/13}.w-wide .desk{border-radius:0;height:min(86vh,62vw);object-fit:cover;object-position:50% 40%}
+.w-wide .phone{right:calc(var(--pad) + 2%);width:min(17%,38vh)}
+.w-wide .txt{grid-column:1/8;grid-row:2;padding:34px var(--pad) 0}
+
+.more{padding-top:clamp(150px,26vh,300px)}
+.more ul{margin-top:52px;columns:2;column-gap:7vw;max-width:1280px}
+.more li{break-inside:avoid;padding:13px 0;display:flex;flex-wrap:wrap;gap:2px 18px;align-items:baseline;justify-content:space-between}
+.more li a{font-size:clamp(20px,1.7vw,28px);font-weight:400;letter-spacing:-.02em;text-decoration:none}.more li a:hover{color:var(--sun)}
+.more li span{color:var(--soft);font-size:.86em}
+
+.how{padding-top:clamp(150px,26vh,300px)}
+.how ol{margin-top:40px}
+.how li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:center;gap:24px;padding:10px 0}
+.how b{font-weight:200;font-size:clamp(110px,19vw,310px);line-height:.92;letter-spacing:-.07em}
+.how li p{color:var(--soft);max-width:26em;margin-top:10px}
+.how .launch{grid-template-columns:1fr;margin-top:10px}.how .launch b{font-weight:700;color:var(--sun);font-size:clamp(92px,23vw,390px);line-height:.95}
+.how .launch p{color:var(--bone);font-size:clamp(20px,2vw,32px)}
+
+.contact{padding-top:clamp(150px,26vh,300px);min-height:125svh}
+.brief{margin-top:36px;max-width:620px}
+.brief label{display:block;margin-bottom:10px;font-weight:500}
+textarea{display:block;width:100%;background:#04060cd9;color:inherit;border:1px solid #ffffff73;border-radius:4px;font:inherit;padding:16px 18px;resize:vertical;margin-bottom:16px}
+#copied{margin-top:14px;font-size:16px;color:var(--bone);text-shadow:0 0 10px #04060c,0 0 4px #04060c}
+footer{position:relative;padding:0 var(--pad) 84px;font-size:16px;text-shadow:0 0 8px #04060c}
+
+/* корабль */
+main,footer{position:relative;z-index:1}
+#ship{position:fixed;left:0;top:0;z-index:0;width:clamp(120px,15vw,240px);pointer-events:none;will-change:transform}
+#ship svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 4px 14px #000a)}
+.flame{transform-origin:200px 146px;transform:scaleY(var(--f,.5))}
+@media(prefers-reduced-motion:no-preference){
+.eyes{animation:blink 5s steps(1) infinite;transform-origin:200px 60px}.lamp{animation:lamp 2s steps(1) infinite}
+}
+@keyframes blink{0%,95%{transform:none}96%,99%{transform:scaleY(.15)}}
+@keyframes lamp{50%{fill:#5b1512}}
+
+/* кнопка не отсюда */
+#style90{position:fixed;z-index:11;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));margin:auto;width:max-content;background:silver;color:navy;border:3px outset #eee;font:bold 17px/1.3 "Comic Sans MS",Pangolin,cursive;text-decoration:none;padding:7px 20px}
+#style90:hover{background:#fff;color:#d00070}#style90:active{border-style:inset}
+.glitch *{font-family:"Comic Sans MS",Pangolin,cursive!important}
+.glitch main{color:#ff0;text-shadow:3px 3px #f0f}.glitch h1{transform:rotate(-3deg)}.glitch .cta{background:#f0f;color:#0f0}
+
+@media(max-width:800px){
+.top nav{display:none}
+h1{font-size:clamp(39px,11.6vw,64px)}
+.hero{padding-top:104px}
+.w,.w-wide{margin-top:150px;display:block}
+.shot{margin:0}.phone,.w-right .phone,.w-first .phone{width:27%;right:2%;left:auto;bottom:-12%;border-radius:9px;box-shadow:0 0 0 3px #04060c,0 0 0 4px #ffffff40}
+.w-wide .phone{width:27%;right:var(--pad)}.w-wide .desk{height:auto}
+.txt,.w-right .txt,.w-first .txt{padding:26px 0 0;max-width:27em}.w-first h3,.txt h3{max-width:68%}
+.w-wide .txt{padding:26px var(--pad) 0}
+.hero .dock{top:auto!important;bottom:31svh;right:24%!important}
+.w .dock{left:auto!important;right:21%!important;top:-62px!important}
+.more ul{columns:1}.more li{padding:11px 0}
+.how li{grid-template-columns:30vw 1fr;gap:12px}.how b{font-size:34vw}
+.more .dock,.how .dock,.contact .dock{top:84px!important;right:21%!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
