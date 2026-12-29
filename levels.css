@@ -16,11 +16,11 @@ html:where(.emo,.wolf,.card,.rich,.crash) #pause{border:2px solid currentColor;b
 .heart{font-size:clamp(68px,13vh,130px);transform:rotate(-13deg);filter:grayscale(1) drop-shadow(4px 3px #f08)}
 .emo blockquote{margin:18px auto;color:white;font:italic 24px Georgia,lora,serif}
 .emo #pause{background:#ef0082;color:black}
-.wolf body{background:#090909;font:22px Georgia,lora,serif;color:#f4dfc7}
-.wolf #stage{max-width:620px}
-#wolf img{width:93%;border:1px solid;padding:5px}
-#wolf h2{font:small-caps bold clamp(26px,4vw,39px) Georgia,lora,serif}
-.wolf i{color:#f89969;font-size:16px}
+.wolf body{background:#050505;font:clamp(18px,2.6vw,22px) Georgia,lora,serif;color:#eee}
+.wolf #stage{max-width:700px}
+#wolf img{display:block;width:min(100%,70vh);height:auto;margin:auto;border:1px solid #ccc;padding:5px}
+#stage #wolf h2{font:bold clamp(25px,4vw,39px)/1.12 Georgia,lora,serif;margin:16px auto 10px}
+#wolf p{margin:0 auto 10px}.wolf i{display:block;color:#bea887;font-size:16px}
 .card body{background:repeating-linear-gradient(175deg,#0090bc,#fff 5px,#3ef 13px,#097699 21px);color:#ab0050}
 .card #stage{background:radial-gradient(white,#ffefdf 56%,#ffb0ca);border:9px ridge gold;text-shadow:2px 2px white}
 #card{font:bold italic clamp(20px,3vw,34px) Georgia,lora,serif}
