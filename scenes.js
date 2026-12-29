@@ -53,11 +53,4 @@
   if(pile.children.length>=10)pile.querySelector('.copyError').remove()
   pile.append(box)
  }
- const info=['Одна страница для одного предложения. Покажем продукт, ответим на вопросы и приведём посетителя к заявке.','Соберём услуги, команду и кейсы на одном сайте. Настроим удобное редактирование для ваших сотрудников.','Спроектируем путь от поиска товара до оплаты. Свяжем каталог с остатками, доставкой и заказами.']
- const buttons=document.querySelectorAll('.selector button')
- buttons.forEach((b,i)=>b.onclick=()=>{
-  buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn===b)))
-  document.querySelector('.pitch p').textContent=info[i]
-  $('draft').value=$('draft').value.replace(/^Привет! Мне нужен (сайт|лендинг|корпоративный сайт|интернет-магазин) для …/,'Привет! Мне нужен '+b.textContent.toLowerCase()+' для …')
- })
 })()

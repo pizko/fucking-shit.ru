@@ -3,12 +3,12 @@
 @font-face{font-family:roboto;src:url(roboto-cyrillic.woff2);unicode-range:U+0400-052F;font-display:swap}
 @font-face{font-family:roboto;src:url(roboto-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20BD,U+2190-21FF;font-display:swap}
 [hidden]{display:none!important}
-html:is(.emo,.wolf,.card,.rich,.anime,.crash,.fear,.clean),#stage,#stage *{cursor:auto!important}
+html:is(.emo,.wolf,.card,.rich,.anime,.crash,.fear),#stage,#stage *{cursor:auto!important}
 #stage button,#stage button *{cursor:pointer!important}
 #stage{max-width:780px;margin:auto;padding:2vh 0 24px}
 #rank{letter-spacing:.25em;font:14px monospace,roboto;margin:0 auto 16px}
 #stage h2{color:inherit;text-shadow:none;font-size:clamp(28px,5vw,58px);margin:15px 0}
-html:where(.emo,.wolf,.card,.rich,.crash,.clean) #pause{border:2px solid currentColor;background:#090909;color:inherit}
+html:where(.emo,.wolf,.card,.rich,.crash) #pause{border:2px solid currentColor;background:#090909;color:inherit}
 #pause:hover{text-decoration:underline}
 .emo body{background:repeating-conic-gradient(#101010 0 25%,#de0073 0 50%) 0 0/42px 42px;color:#ff3695}
 .emo #stage{background:#090909;border:4px dashed #ff0088;padding:22px 8px;overflow-wrap:anywhere}
@@ -47,7 +47,7 @@ html:where(.emo,.wolf,.card,.rich,.crash,.clean) #pause{border:2px solid current
 .errors b{display:block;padding:6px;background:linear-gradient(#4297ff,#003ddd);margin-bottom:20px;color:white}
 .fear body{background:#050303;color:#d9b49b;font:18px Georgia,lora,serif}
 .fear #stage{max-width:880px;padding:0}
-.fear #rank,.clean #rank{display:none}
+.fear #rank{display:none}
 .dead{display:flex;align-items:center;justify-content:space-between;font:clamp(13px,3vw,23px) Georgia,lora;letter-spacing:.12em;color:#a4674e}
 .dead small{font:clamp(9px,1.8vw,13px) monospace,roboto;letter-spacing:.08em}
 .dead img{width:12%;max-width:72px;filter:saturate(.6) brightness(.75)}
@@ -56,19 +56,7 @@ html:where(.emo,.wolf,.card,.rich,.crash,.clean) #pause{border:2px solid current
 #fear p{color:#bb8f79;font:16px/1.5 monospace,roboto;margin:18px 0}
 .fear #pause{color:#e9c2a8;border:1px solid #77412d;box-shadow:inset 0 0 25px #3a0b06;margin-top:4px}
 .fear #pause:hover{background:#49130d}
-.clean body{background:#f7f7f2;color:#151618;max-width:1320px;padding:3vw;font:18px Arial,roboto,sans-serif}
-.clean #stage{max-width:none;text-align:left}
-#clean{position:relative}
-.brand,.pitch{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #bbb;padding-bottom:22px;font-weight:bold;letter-spacing:-.04em}
-.brand span{font-size:14px;font-weight:400;letter-spacing:0}
-#clean h2{font:600 clamp(39px,8.2vw,110px)/.96 Arial,roboto,sans-serif;letter-spacing:-.075em;margin:10vh 0}
-#clean h2 span,#orbit{color:#ff4821}
-#orbit{position:absolute;right:0;top:11%;width:36%;stroke:currentColor;fill:none;stroke-width:1.2}
-.pitch{padding:24px 0;border-top:1px solid #bbb;gap:15px;flex-wrap:wrap}
-.pitch p{max-width:470px;margin:0;font:18px/1.4 Arial,roboto;letter-spacing:-.02em}
-.pitch button{border:none;background:#171717;color:white;width:auto;border-radius:40px;padding:16px 25px;font:16px Arial,roboto}
-.clean #pause{border:none;font:14px Arial,roboto;color:#555;text-decoration:underline}
-@media(max-width:720px){#orbit{position:relative;display:block;width:56%;margin:0 auto 24px}#clean h2{font-size:11.5vw;margin:35px 0 15px}.brand span{font-size:12px}.brand{font-size:16px}.monster{height:33svh;max-height:80vw}}
+@media(max-width:720px){.monster{height:33svh;max-height:80vw}}
 .fear body{max-width:990px;background:#080303}
 .fear #stage{max-width:none}
 .fear .dead{font-size:clamp(21px,5.9vw,66px);font-weight:bold;letter-spacing:-.04em;text-shadow:3px 1px #531307}
@@ -119,11 +107,6 @@ html:where(.emo,.wolf,.card,.rich,.crash,.clean) #pause{border:2px solid current
 #hours{display:block;width:100%;accent-color:#eaff36;margin:14px 0}
 #profit{color:#eaff36;font-size:20px}
 #fix{background:#eeeadd;color:#111;font:15px roboto,Arial;border:3px outset white}
-.selector{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;position:relative}
-.selector button{font:15px Arial,roboto;width:auto;border-radius:22px;border:1px solid #aaa;color:#171717;padding:9px 15px;background:transparent}
-.selector button:is(:hover,[aria-pressed=true]){background:#151618;color:white}
-@media(prefers-reduced-motion:no-preference){.clean #orbit{animation:drift 50s linear infinite}@keyframes drift{to{transform:rotate(360deg)}}}
-.clean body{overflow-x:clip}#orbit{pointer-events:none}
 
 .typed-wire{color:#ff7a45}
 .typed-wire:after{content:"█"}
@@ -132,15 +115,14 @@ html:where(.emo,.wolf,.card,.rich,.crash,.clean) #pause{border:2px solid current
 #fear .note p.typed{color:#ff7a45}
 
 /* Главная кнопка: одно место и один размер на всех уровнях */
-html:root body>#pause{position:fixed;z-index:50;left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;max-width:400px;height:50px;margin:0 auto;padding:4px 14px;font-size:18px;line-height:1.15;font-weight:bold;box-shadow:0 4px 22px #000a}
-html:root body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
-html:is(.emo,.wolf,.card,.rich,.anime,.crash,.fear,.clean) #pause{cursor:pointer!important}
+html:root body>#pause{position:fixed;z-index:50;left:12px;right:12px;bottom:calc(46px + env(safe-area-inset-bottom));width:auto;max-width:400px;height:50px;margin:0 auto;padding:4px 14px;font-size:18px;line-height:1.15;font-weight:bold;box-shadow:0 4px 22px #000a}
+html:root body{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+html:is(.emo,.wolf,.card,.rich,.anime,.crash,.fear) #pause{cursor:pointer!important}
 html.crash #pause{background:#0000aa}
-html.clean #pause{background:#f7f7f2;color:#333;border:1px solid #bbb;border-radius:30px;box-shadow:none}
 .fear body{overflow-x:clip}
 @media(max-width:800px){.wire{min-height:54px;display:grid;place-items:center}.typed-wire{display:block}}
 
-/* Уровень 8: аниме и разрез катаной */
+/* Уровень «аниме» и разрез катаной */
 .anime body{background:#170617;color:#fff}
 .anime #rank{position:fixed;z-index:3;top:14px;left:0;right:0;margin:0;text-shadow:0 1px 4px #000}
 .ani{position:fixed;inset:0;overflow:hidden;background:#170617;color:#fff;font-family:Arial,roboto,sans-serif;text-align:center}
@@ -149,7 +131,7 @@ html.clean #pause{background:#f7f7f2;color:#333;border:1px solid #bbb;border-rad
 .ani h2,#stage .ani h2{position:absolute;z-index:2;left:max(5vw,20px);top:11vh;margin:0;text-align:left;font:italic 1000 clamp(38px,6vw,96px)/.92 Arial,roboto,sans-serif;letter-spacing:-.05em;text-transform:uppercase;color:#fff;text-shadow:4px 4px #c3002f;transform:skewY(-5deg)}
 .ani h2 small{display:block;font:bold 16px/1 Arial,roboto,sans-serif;letter-spacing:.02em;text-transform:none;text-shadow:none;background:#c3002f;width:fit-content;padding:6px 12px;margin-bottom:14px}
 .ani-side{position:absolute;z-index:2;right:max(4vw,14px);top:11vh;writing-mode:vertical-rl;font:900 clamp(34px,5vw,76px)/1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP",serif;text-shadow:3px 3px #c3002f}
-.ani-sub{position:absolute;z-index:2;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom))}
+.ani-sub{position:absolute;z-index:2;left:12px;right:12px;bottom:calc(110px + env(safe-area-inset-bottom))}
 .ani-sub p{margin:0 auto 10px;max-width:760px;font:bold clamp(19px,2.3vw,28px)/1.25 Arial,roboto,sans-serif;color:#ffe94a;text-shadow:-2px -2px #000,2px -2px #000,-2px 2px #000,2px 2px #000,0 0 6px #000}
 #stage .ani-sub button,.ani-sub button{width:auto;margin:0 auto;padding:8px 14px;font:14px Arial,roboto,sans-serif;color:#fff;background:#0009;border:1px solid #fff8;border-radius:3px}
 #stage .ani-sub button:hover{background:#c3002f}
@@ -207,3 +189,8 @@ html.anime #pause:hover{background:#a30027;color:#fff}
 #film:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#17061780,transparent 28%,transparent 55%,#120312e6 88%);animation:lift 1.8s ease-in-out both}
 @keyframes lift{to{opacity:0}}
 #filmSub,#filmSkip{z-index:2}
+
+/* выход на основной сайт: одно место на всех уровнях */
+#skipAll,#skipAll:hover{position:fixed;z-index:50;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:fit-content;max-width:calc(100vw - 16px);margin:0 auto;padding:7px 12px;box-sizing:border-box;border-radius:15px;background:#000c;color:#fff;font:13px/1.2 Arial,roboto,sans-serif;letter-spacing:0;text-align:center;text-shadow:none;text-decoration:underline;text-underline-offset:2px;cursor:pointer!important}
+#skipAll:hover{background:#fff;color:#000}
+#skipAll:focus-visible{outline:3px solid #ff0;outline-offset:2px}

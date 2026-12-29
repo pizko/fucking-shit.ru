@@ -61,8 +61,7 @@ dialog::backdrop{background:#0007}
 <div class="hero"><div class="welcome">~*~ Превед, путник!!! ~*~</div>
 <img class="pc" src="pc.svg" alt="Улыбающийся компьютер">
 <h2>Мы делаем<br>современные сайты</h2>
-<em>Да, блядь. Серьёзно.</em>
-<p>Этот мы сделали для себя.<br>Ваш будет нормально выглядеть.</p>
+<em>Да. Серьёзно.</em>
 <button class="cta" onclick="brief.showModal()">➤ Хочу нормальный сайт!</button></div></article>
 <article id="diary"><h3>✎ &nbsp; Дневничок веб-мастера.txt</h3><div class="note"><strong>26.12.26 &nbsp; // &nbsp; Первый пост!!!</strong>
 <p>Дорогой дневник! Сегодня купил домен. Долго думал, как назвать студию. Потом в третий раз открыл макет от заказчика и как-то само получилось.</p>
@@ -126,7 +125,7 @@ dialog::backdrop{background:#0007}
 <img class="ani-art ani-idle" src="anime.webp" alt="Уставший дизайнер с катаной на крыше под огромной луной">
 
 <div class="ani-side" aria-hidden="true">最終修正</div>
-<h2><small>Серия 8</small>Последняя<br>правка</h2>
+<h2><small>Серия 9</small>Последняя<br>правка</h2>
 <div class="ani-sub"><p id="subtitle" aria-live="polite">— Ты сказал, что эта правка будет последней.</p><button id="nextLine">Следующая реплика</button></div>
 </div>
 <div class="scene" id="crash">
@@ -164,15 +163,10 @@ dialog::backdrop{background:#0007}
 <article><h3>Счётчик</h3>Людей в комнате:<div class="panel" id="people">000002</div><span id="alone">Я живу один.</span></article>
 </aside></main>
 </div>
-<div class="scene" id="clean">
-<div class="brand">Fucking Shit® <span>Дизайн и разработка</span></div>
-<h2>Мы делаем<br>современные<br>сайты<span>.</span></h2>
-<svg viewBox="-180 -150 360 300" aria-hidden="true" id="orbit"></svg>
-<div class="selector" aria-label="Тип проекта"><button>Лендинг</button><button>Корпоративный сайт</button><button>Интернет-магазин</button></div><div class="pitch"><p>Проектируем, рисуем и пишем код. От первой схемы страницы до запуска магазина с тысячами товаров.</p><button onclick="brief.showModal()">Составить бриф ↗</button></div>
-</div>
 </div>
 <button id="pause">✦ Добавить стиля ✦</button>
-<div id="film" hidden><video id="filmVideo" src="slash.mp4" preload="none" playsinline disablepictureinpicture></video><p id="filmSub">Если не закажешь сайт,<br>я изрублю тебя на куски, сука!</p><button id="filmSkip" type="button">Пропустить</button></div>
+<div id="film" hidden><video id="filmVideo" src="slash.mp4" preload="none" playsinline disablepictureinpicture></video><p id="filmSub">Если не закажешь сайт,<br>я изрублю тебя на куски, с*ка!</p><button id="filmSkip" type="button">Пропустить</button></div>
+<a id="skipAll" href="space/#top">Пропустить весь этот кринж и перейти на основной сайт</a>
 <dialog id="services"><h3>Услуги.exe</h3><div class="note"><strong>Дизайн и разработка</strong><p>Делаем лендинги, корпоративные сайты и интернет-магазины. Продумываем структуру, рисуем макет, пишем код и запускаем.</p>На телефоне всё работает. Блёстки — только с вашего согласия.</div><button onclick="services.close();brief.showModal()">Хочу сайт</button></dialog>
 <dialog id="book"><h3>Гостевая книга</h3>Записки видны только в этом браузере.<div id="posts" class="note"></div><textarea id="msg" maxlength="400" placeholder="Вася был здесь..."></textarea><button onclick="if(msg.value.trim()){posts.textContent=msg.value.trim()+'\n'+posts.textContent;msg.value='';localStorage.posts=posts.textContent}">Оставить запись</button></dialog>
 <dialog id="brief"><h3>Новый проект.doc</h3><p>Заполни и скопируй заявку. Пока это черновик, он никуда не отправляется.</p><textarea id="draft" style="height:145px">Привет! Мне нужен сайт для …
@@ -186,7 +180,7 @@ dialog::backdrop{background:#0007}
 <script defer src="wind.js"></script>
 <script>
 document.querySelectorAll('dialog').forEach(d=>{let b=document.createElement('button');b.textContent='Закрыть';b.onclick=()=>d.close();d.append(b);d.querySelector('h3').onclick=b.onclick})
-function vote(yes){document.getElementById('result').textContent=yes?'У вас есть вкус':'Ну и съеби тогда на хуй'}
+function vote(yes){document.getElementById('result').textContent=yes?'У вас есть вкус':'Нажмите другую кнопку'}
 const toggle=document.getElementById('pause')
 const off=matchMedia('(prefers-reduced-motion: reduce)').matches
 let last=0
@@ -198,18 +192,12 @@ const levels=[
  {theme:'wolf',label:'Дальше, брат →'},
  {theme:'card',label:'🌹 Передать привет дальше 🌹'},
  {theme:'rich',label:'ЗАБРАТЬ УСПЕХ →'},
- {theme:'anime',label:'⚔ Разрубить'},
- {theme:'crash',label:'[ Продолжить ]'},
  {theme:'fear',label:'Разорвать бесконечную петлю'},
- {theme:'clean',label:'Вернуть как было, хуйня какая-то'}
+ {theme:'anime',label:'⚔ Разрубить'},
+ {theme:'crash',label:'[ Продолжить ]'}
 ]
 let level=0,timer
 const el=id=>document.getElementById(id)
-for(let i=0;i<48;i++){
- const ring=document.createElementNS('http://www.w3.org/2000/svg','ellipse')
- Object.entries({cx:0,cy:0,rx:141,ry:58,transform:'rotate('+(i*3.75)+') translate('+24*Math.sin(i/8)+' 0)'}).forEach(([k,v])=>ring.setAttribute(k,v))
- el('orbit').append(ring)
-}
 const track=el('loopTrack')
 track.volume=.35
 function startTrack(){track.play().catch(()=>{})}
@@ -234,7 +222,7 @@ function render(n){
  el('retro').hidden=advanced
  el('stage').hidden=!advanced
  document.querySelectorAll('.scene').forEach(x=>x.hidden=x.id!==theme)
- el('rank').textContent='0'.concat(n+1).slice(-2)+' / 11'
+ el('rank').textContent='0'.concat(n+1).slice(-2)+' / '+levels.length
  toggle.textContent=label
  document.querySelector('.pc').src=theme==='swag'?'boss.svg':'pc.svg'
  if(theme==='rich'){
@@ -254,9 +242,10 @@ function render(n){
  if(n>=3||n===0)window.scrollTo(0,0)
  window.madness?.(theme==='fear')
 }
-function fromHash(){const m=location.hash.match(/^#level-([1-9]|1[01])$/);if(m)render(Number(m[1])-1)}
+function fromHash(){const m=location.hash.match(/^#level-([1-9]|10)$/);if(m)render(Number(m[1])-1)}
 toggle.onclick=()=>{
- const next=(level+1)%levels.length
+ const next=level+1
+ if(next===levels.length){location.href='space/';return}
  history.replaceState(null,'','#level-'+(next+1))
  render(next)
 }
